@@ -1,0 +1,23 @@
+# Step 4: track saved detections with one BoxMOT tracker (ADR-004).
+#   python scripts/20_track.py tracker=ocsort profile=A
+#   python scripts/20_track.py tracker=bytetrack detections=gt     # acceptance test
+defaults:
+  - config
+  - tracker: bytetrack
+  - _self_
+
+experiment:
+  id: track
+detections: yolo26m_ft1_v3_1280  # folder in data/interim/detections, or "gt" (scored GT boxes)
+profile: A                       # A = `shared` below for every tracker; B = tracker.published
+out_dir: data/interim/tracks     # <out_dir>/<detections>/<tracker>_<profile>/<seq>.parquet
+overwrite: false
+allow_dirty: false               # runs need a clean commit so git.json identifies the code
+
+# Profile A: identical for every tracker (the E1 main table).
+shared:
+  min_conf: 0.1         # lowest score a tracker may use (= detector conf)
+  high_thresh: 0.6      # first-association pool: score > high_thresh
+  birth_thresh: 0.6     # an unmatched box starts a track only above this
+  max_lost_frames: 30   # frames a lost track waits for a match (1.2 s at 25 fps)
+  min_hits: 3           # confirmation hits; only OC-SORT reads it

@@ -1,0 +1,22 @@
+# BoT-SORT without ReID (Aharon et al., 2022). Values from NirAharon/BoT-SORT: tools/track.py
+# --default-parameters for MOT20 train sequences and tracker/bot_sort.py. ADR-004.
+name: botsort
+specific:
+  match_thresh: 0.7               # set to 0.7 for MOT20 in --default-parameters
+  second_match_thresh: 0.5        # hard-coded 0.5
+  unconfirmed_match_thresh: 0.7   # hard-coded 0.7
+  fuse_first_associate: false     # original skips score fusion when mot20
+  fuse_unconfirmed_associate: false
+  use_embeddings: false           # motion-only BoT-SORT (no ReID)
+  use_cmc: false                  # MOT20 is a fixed camera; frames are not loaded (ADR-004)
+  proximity_thresh: 0.5           # ReID gates; inactive without embeddings
+  appearance_thresh: 0.25
+  asso_func: iou
+  duplicate_distance_thresh: 0.15
+  motion_fusion: "off"
+published:
+  min_conf: 0.1                   # track_low_thresh 0.1
+  high_thresh: 0.6                # track_high_thresh 0.6 (MOT20-01/02/03/05)
+  birth_thresh: 0.7               # new_track_thresh = track_high_thresh + 0.1
+  max_lost_frames: 30             # track_buffer 30; the eval code passes frame_rate=30, so no scaling
+  min_hits: 3                     # not used by BoT-SORT

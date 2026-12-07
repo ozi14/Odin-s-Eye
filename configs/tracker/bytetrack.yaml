@@ -1,0 +1,19 @@
+# ByteTrack (Zhang et al., ECCV 2022). Values from ifzhang/ByteTrack: README MOT20 command
+# (--match_thresh 0.7 --mot20) and yolox/tracker/byte_tracker.py. ADR-004.
+name: bytetrack
+specific:                         # same in profiles A and B
+  match_thresh: 0.7               # 1st pass, max IoU distance (IoU >= 0.3); MOT20 README
+  second_match_thresh: 0.5        # low-score pass, hard-coded 0.5 in the original
+  unconfirmed_match_thresh: 0.7   # unconfirmed tracks, hard-coded 0.7
+  fuse_first_associate: false     # original skips score fusion when --mot20
+  fuse_unconfirmed_associate: false
+  asso_func: iou
+  duplicate_distance_thresh: 0.15 # remove_duplicate_stracks, pdist < 0.15
+  motion_fusion: "off"
+  use_cmc: false                  # static camera; not in the original ByteTrack
+published:                        # profile B: shared concepts at the authors' static MOT20 values
+  min_conf: 0.1                   # inds_low = scores > 0.1
+  high_thresh: 0.6                # --track_thresh 0.6
+  birth_thresh: 0.7               # det_thresh = track_thresh + 0.1
+  max_lost_frames: 30             # track_buffer 30; the eval code passes frame_rate=30, so no scaling
+  min_hits: 3                     # not used by ByteTrack
