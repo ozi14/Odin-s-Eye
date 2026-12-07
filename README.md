@@ -160,10 +160,13 @@ print(res[["HOTA", "DetA", "AssA", "MOTA", "IDF1", "IDSW"]])
 ### Shourya (infrastructure + visuals): first tasks
 1. `.github/workflows/ci.yml`: `uv sync` → `ruff check .` → `ruff format --check .` → `pytest` on
    every PR. Integration tests skip automatically without MOT20, so CI needs no dataset.
-2. `slurm/`: an Explorer `.sbatch` template requesting `--gres=gpu:a100:1` or `gpu:h200:1`
-   (not V100/P100: our torch build uses CUDA 13, which does not support them).
+2. `slurm/`: Explorer templates target `--gres=gpu:a100:1` or `gpu:h200:1`.
+   The current Linux lock uses CUDA 12.6 to match Explorer's driver (ADR-003).
 3. `src/odins_eye/viz/`: draw `tracks-1.0` boxes + IDs on frames (stream with
    `odins_eye.io.frames.iter_frames`), then density heatmaps from GT tracks, then a demo-video writer.
+
+Visualization commands, GT-only development, synthetic failure examples and demo provenance:
+[visualization guide](docs/visualization.md). The Hydra entry point is `scripts/30_visualize.py`.
 
 ---
 

@@ -1,0 +1,25 @@
+# python scripts/30_visualize.py --cfg job   (inspect all overrides)
+defaults:
+  - config
+  - _self_
+
+experiment:
+  id: viz
+  desc: ${source}_${mode}
+sequence: MOT20-01
+source: gt                      # gt | tracks | detections
+input_path: null                # required for tracks/detections; schema-checked Parquet
+mode: combined                  # boxes | density | flow | density_flow | combined
+start: 1
+end: null                       # inclusive; null = all frames
+snapshots: []                    # original 1-based frame indices
+render:
+  grid_rows: 16
+  grid_cols: 16
+  density_max: 8.0               # fixed colour scale; counts per image cell, not people/m²
+  alpha: 0.45
+  trail_seconds: 1.0
+  arrow_seconds: 0.5
+  max_width: 1280
+  min_score: 0.0
+  codec: mp4v
