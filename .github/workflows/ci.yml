@@ -45,3 +45,9 @@ jobs:
 
       - name: Run tests
         run: uv run --no-sync pytest -ra
+
+      - name: Check SLURM shell syntax
+        run: |
+          for script in slurm/*.sh slurm/*.sbatch; do
+            bash -n "$script"
+          done
