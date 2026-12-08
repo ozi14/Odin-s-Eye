@@ -75,6 +75,10 @@ active means the `.pth` files in `.venv` got the macOS *hidden* flag (Python 3.1
 
 Add a dependency with `uv add <pkg>` (dev-only: `uv add --dev <pkg>`). Never `pip install` into
 `.venv`, or teammates end up with different environments. After every `git pull`: `uv sync`.
+On Explorer, install or sync dependencies **inside a compute-node job**, not on the login node:
+its memory limit can kill dependency builds and PyTorch imports. See the
+[Explorer setup guide](slurm/README.md#one-time-setup-compute-node), or use
+`slurm/step3_fresh.sbatch` for setup, verification and detection in one GPU job.
 
 ### Data (not in git)
 

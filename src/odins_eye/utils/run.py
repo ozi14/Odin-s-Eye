@@ -21,9 +21,11 @@ def git_state() -> dict:
     return {"commit": git("rev-parse", "HEAD"), "dirty": bool(git("status", "--porcelain"))}
 
 
-def new_run_dir(exp_id: str, desc: str, cfg: DictConfig | None = None) -> Path:
-    """Create a fresh run folder; a same-day rerun gets a -2, -3, ... suffix."""
-    base = EXPERIMENTS_DIR / f"{dt.date.today():%Y%m%d}_{exp_id}_{desc}"
+def new_run_dir(
+    exp_id: str, desc: str, cfg: DictConfig | None = None, *, root: str | Path = EXPERIMENTS_DIR
+) -> Path:
+    """Create a fresh run folder under root; a same-day rerun gets a -2, -3, ... suffix."""
+    base = Path(root) / f"{dt.date.today():%Y%m%d}_{exp_id}_{desc}"
     path, n = base, 2
     while path.exists():
         path, n = base.with_name(f"{base.name}-{n}"), n + 1

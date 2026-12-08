@@ -164,6 +164,7 @@ def test_hydra_config_and_cli_on_fixture(toy_seq, tmp_path):
     with initialize_config_dir(config_dir=str(root / "configs"), version_base=None):
         cfg = compose(config_name="viz", overrides=["mode=density", "sequence=TOY-01"])
     assert cfg.render.grid_rows == 16 and cfg.source == "gt"
+    existing_runs = set((root / "experiments").glob("*"))
     result = subprocess.run(
         [
             sys.executable,
@@ -173,6 +174,7 @@ def test_hydra_config_and_cli_on_fixture(toy_seq, tmp_path):
             "sequence=TOY-01",
             "end=2",
             "experiment.desc=test_cli",
+            f"experiment.root={tmp_path / 'runs'}",
             f"hydra.run.dir={tmp_path / 'hydra'}",
         ],
         cwd=root,
@@ -183,3 +185,5 @@ def test_hydra_config_and_cli_on_fixture(toy_seq, tmp_path):
     )
     assert result.returncode == 0, result.stderr
     assert '"frames": 2' in result.stdout
+    assert len(list((tmp_path / "runs").glob("*/demo.mp4"))) == 1
+    assert set((root / "experiments").glob("*")) == existing_runs

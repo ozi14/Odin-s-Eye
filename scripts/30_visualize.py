@@ -51,7 +51,9 @@ def main(cfg: DictConfig) -> None:
         label = "SYNTHETIC ground truth" if cfg.source == "gt" else "SYNTHETIC injected test tracks"
         label += " (no model inference)"
     options = RenderConfig(mode=cfg.mode, **OmegaConf.to_container(cfg.render, resolve=True))
-    run = new_run_dir(cfg.experiment.id, cfg.experiment.desc, cfg)
+    run = new_run_dir(
+        cfg.experiment.id, cfg.experiment.desc, cfg, root=PROJECT_ROOT / cfg.experiment.root
+    )
     if preview.is_file():
         (run / "preview_source.json").write_text(preview.read_text())
     if synthetic.is_file():

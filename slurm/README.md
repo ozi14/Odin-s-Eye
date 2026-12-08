@@ -3,14 +3,22 @@
 Everything heavy (detection now, training later) runs on Explorer; development stays on the Mac.
 The same code runs on every GPU type: `device: auto` picks `cuda:0`, fp16 is used on CUDA.
 
-## One-time setup (login node)
+## One-time setup (compute node)
+
+Use the login node to request an allocation, not to install dependencies or import PyTorch.
+Its memory limit can SIGKILL the filterpy build and `import torch`. Once the allocation opens
+a shell on a GPU compute node, run setup there:
 
 ```bash
 ssh northeastern
+srun --partition=gpu --gres=gpu:a100:1 --pty bash
+# The following runs inside the allocated compute-node shell:
 bash <(curl -fsSL https://raw.githubusercontent.com/ozi14/Odin-s-Eye/v4-phase1/slurm/setup_explorer.sh)
 ```
 `setup_explorer.sh` installs uv, clones the repo to `/scratch/$USER/odins-eye`, runs `uv sync`,
-and downloads MOT20 there. Upload the detector weights from the Mac:
+and downloads MOT20 there. If you already have a checkout, run `bash slurm/setup_explorer.sh`
+from that checkout inside the compute-node allocation instead. Release the interactive
+allocation with `exit` when setup finishes. Upload the detector weights from the Mac:
 
 ```bash
 cat "data/weights/yolo26m_ft1_v3_1280.pt" | ssh northeastern 'cat > /scratch/$USER/odins-eye/data/weights/yolo26m_ft1_v3_1280.pt'
@@ -22,7 +30,8 @@ from the official site), and results are copied back to the Mac right after a ru
 ## Running a job: first free GPU wins (H200 or A100)
 
 ```bash
-cd /scratch/$USER/odins-eye && git pull --ff-only && uv sync
+cd /scratch/$USER/odins-eye && git pull --ff-only
+# If dependencies changed, sync them inside a compute-node allocation before submitting.
 slurm/submit_race.sh slurm/detect.sbatch                                  # full Step 3
 slurm/submit_race.sh slurm/detect.sbatch max_frames=32 data.sequences=[MOT20-01]   # smoke test
 squeue -u $USER
@@ -34,8 +43,10 @@ do not replace it with the PyPI CUDA 13 build.
 
 ## Submit one job (no race)
 
-Run `uv sync --locked` on the login node before submission. The detector template defaults to
-one A100; the wrapper creates the log directory and explicitly selects either supported target:
+Prepare the environment inside a compute-node allocation using the setup instructions above.
+For later dependency updates, run `uv sync --locked` inside a compute-node allocation too.
+The detector template defaults to one A100; the wrapper creates the log directory and explicitly
+selects either supported target:
 
 ```bash
 bash slurm/submit_job.sh a100 max_frames=32 'data.sequences=[MOT20-01]'
@@ -57,6 +68,14 @@ sbatch slurm/visualize.sbatch sequence=MOT20-01 mode=combined end=125
 
 The CPU template defaults to partition `short`; override it with your allocation's CPU partition
 if needed. See [the visualization guide](../docs/visualization.md) for input paths and outputs.
+
+## Fresh setup, verification and detection in one GPU job
+
+`slurm/step3_fresh.sbatch` runs setup, environment verification, a smoke test and full detection
+on the allocated GPU node. Use it when starting from a fresh scratch directory instead of
+installing anything on the login node. Follow the staging/weights instructions at the top of
+that script. It expects a fresh `/scratch/$USER/odins-eye` clone target and a staging directory
+at `/scratch/$USER/staging`; do not point it at an existing working checkout.
 
 Logs: `slurm/logs/<job-name>-<jobid>.out`. Copy results back to the Mac:
 

@@ -8,6 +8,9 @@ weights or GPU. Configuration lives in `configs/viz.yaml`; existing frozen schem
 
 From the repository root, after `uv sync --locked` and downloading MOT20:
 
+On Explorer, perform dependency installation inside a compute-node job, not on the login node.
+See [compute-node setup](../slurm/README.md#one-time-setup-compute-node).
+
 ```bash
 uv run --no-sync python scripts/30_visualize.py --cfg job
 uv run --no-sync python scripts/30_visualize.py sequence=MOT20-01 mode=boxes end=125 'snapshots=[1,100]'
@@ -20,6 +23,8 @@ for reruns. Files include `demo.mp4`, `demo.csv`, `demo.json`, the resolved `con
 `git.json`, and `input.json` (annotation/Parquet and seqinfo hashes). Commit before a reported
 run, and check `git.json` records a clean working tree. Runs while developing are marked dirty.
 Nothing under `experiments/` or `data/` is committed.
+Set `experiment.root=/path/to/runs` to place runs elsewhere. CLI tests point this at pytest's
+`tmp_path`, so test runs do not create folders in the repository's `experiments/` directory.
 
 GT mode uses scored pedestrians only (`consider=1`, `mot_class=1`). It is explicitly labeled
 **ground truth**, not model performance. No preparation step is required; it reads `gt/gt.txt`.
@@ -57,6 +62,10 @@ and sequences (`render.density_max` overrides it); empty cells are transparent. 
 measurements, **not people/m²**, calibrated physical flow, compression or safety scores.
 Opposing motion can cancel in the mean; it is not a measure of motion diversity. No new
 `crowd_state` schema or E2 result is implied by these visual diagnostics.
+
+The visualization uses bottom-centre body anchors, while E1 density bins currently use box
+centres. These spatial bins are not directly interchangeable. The team must agree on a shared
+convention before Step 6 and E2; this visualization change does not choose that convention.
 
 Frames are 1-based; `start` and `end` are inclusive. Video plays at the original fps, with no
 frame dropping. `max_width` downsizes footage without stretching it; a separate banner holds

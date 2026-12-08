@@ -15,6 +15,10 @@ source slurm/race.sh            # exits quietly if another GPU type already won
 echo "job $SLURM_JOB_ID on $(hostname), partition $SLURM_JOB_PARTITION"
 nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv,noheader
 export UV_CACHE_DIR=/scratch/$USER/.cache/uv UV_PYTHON_INSTALL_DIR=/scratch/$USER/.local/uv-python
-test -x .venv/bin/python || { echo 'Run uv sync --locked on the login node first' >&2; exit 1; }
+if [[ ! -x .venv/bin/python ]]; then
+  echo 'Environment missing. Run bash slurm/setup_explorer.sh inside a compute-node job' >&2
+  echo '(e.g. srun --partition=gpu --gres=gpu:a100:1 --pty bash), or use slurm/step3_fresh.sbatch.' >&2
+  exit 1
+fi
 .venv/bin/python -c "import torch; assert torch.cuda.is_available(), 'CUDA not available'; print(torch.__version__, torch.version.cuda, torch.cuda.get_device_name(0))"
 .venv/bin/python -u scripts/10_detect.py "$@"

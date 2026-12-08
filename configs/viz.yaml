@@ -4,6 +4,7 @@ defaults:
   - _self_
 
 experiment:
+  root: experiments             # override for tests or a separate output filesystem
   id: viz
   desc: ${source}_${mode}
 sequence: MOT20-01

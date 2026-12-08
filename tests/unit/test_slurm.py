@@ -79,3 +79,30 @@ def test_losing_race_does_not_run_payload(tmp_path):
         timeout=5,
     )
     assert result.returncode == 0 and "payload" not in result.stdout
+
+
+@pytest.mark.parametrize("script", ["detect.sbatch", "visualize.sbatch"])
+def test_missing_environment_points_to_compute_node_setup(tmp_path, script):
+    (tmp_path / "slurm").mkdir()
+    (tmp_path / "slurm/race.sh").write_text((ROOT / "slurm/race.sh").read_text())
+    gpu_info = tmp_path / "nvidia-smi"
+    gpu_info.write_text("#!/bin/bash\nexit 0\n")
+    gpu_info.chmod(0o755)
+    result = subprocess.run(
+        ["bash", str(ROOT / "slurm" / script)],
+        env=os.environ
+        | {
+            "PATH": f"{tmp_path}:{os.environ['PATH']}",
+            "SLURM_SUBMIT_DIR": str(tmp_path),
+            "SLURM_JOB_ID": "123",
+            "RACE_DIR": "",
+            "SLURM_JOB_PARTITION": "gpu",
+        },
+        capture_output=True,
+        text=True,
+        timeout=5,
+    )
+    assert result.returncode == 1
+    assert "bash slurm/setup_explorer.sh" in result.stderr
+    assert "compute-node job" in result.stderr
+    assert "Run uv sync --locked on the login node first" not in result.stderr
