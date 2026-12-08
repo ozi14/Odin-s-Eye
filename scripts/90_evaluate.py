@@ -66,6 +66,7 @@ def main(cfg: DictConfig) -> None:
         grid_bins=list(cfg.density.grid_bins),
         rows=cfg.density.grid_rows,
         cols=cfg.density.grid_cols,
+        anchor=cfg.density.anchor,
     )
     for name, table in (("frame_density", frame_density), ("grid_density", grid_density)):
         table.to_csv(run / f"{name}.csv")

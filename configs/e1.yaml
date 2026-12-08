@@ -15,3 +15,4 @@ density:
   grid_bins: [0, 1, 2, 4, 8]
   grid_rows: 16
   grid_cols: 16
+  anchor: bottom_center  # box point that places a person in a cell: the feet (ADR-005)

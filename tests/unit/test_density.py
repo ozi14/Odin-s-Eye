@@ -32,6 +32,7 @@ def test_density_counts_match_across_grid_edges_and_include_empty_cells(toy_seq,
         grid_bins=[0, 1],
         rows=2,
         cols=2,
+        anchor="center",
     )
 
     columns = ["samples", "gt_people", "FN", "FP", "IDSW"]
@@ -72,6 +73,7 @@ def test_switch_after_gap_counts_in_destination_frame_and_grid_bin(toy_seq, tmp_
         grid_bins=[0, 1, 2],
         rows=1,
         cols=2,
+        anchor="center",
     )
     for table in (frames, grid):
         combined = table.loc[COMBINED]
@@ -91,9 +93,55 @@ def test_switch_after_gap_counts_in_destination_frame_and_grid_bin(toy_seq, tmp_
         grid_bins=[0],
         rows=1,
         cols=2,
+        anchor="center",
     )
     columns = ["HOTA", "IDF1", "IDSW"]
     for table in (frames, grid):
         assert table.loc[(COMBINED, "0+"), columns].tolist() == pytest.approx(
             metrics.loc[COMBINED, columns].tolist()
+        )
+
+
+@pytest.mark.parametrize(
+    ("anchor", "people_in_bin"), [("center", {"1": 2}), ("bottom_center", {"2+": 2})]
+)
+def test_grid_cell_follows_the_chosen_anchor(toy_seq, tmp_path, anchor, people_in_bin):
+    # 32x24 image, 2 rows: rows are 12 px high. Person A spans y 2..14 (center row 0, feet row 1);
+    # person B spans y 14..22 (center and feet in row 1). Bottom-center puts both in one cell.
+    (toy_seq / "gt" / "gt.txt").write_text("1,1,4,2,6,12,1,1,1\n1,2,20,14,6,8,1,1,1\n")
+    seq = toy_seq.name
+    predictions = pd.DataFrame(
+        [(seq, 1, 1, 4, 2, 10, 14, 1, "body"), (seq, 1, 2, 20, 14, 26, 22, 1, "body")],
+        columns=TRACKS_SCHEMA.names,
+    )
+    work = tmp_path / "mot"
+    metrics = evaluate_tracks({seq: predictions}, toy_seq.parent, work)
+    _, grid = evaluate_density_bins(
+        work,
+        "tracker",
+        toy_seq.parent,
+        metrics,
+        "MOT20",
+        frame_bins=[0, 1],
+        grid_bins=[0, 1, 2],
+        rows=2,
+        cols=1,
+        anchor=anchor,
+    )
+    people = grid.loc[COMBINED, "gt_people"]
+    assert people[people > 0].to_dict() == people_in_bin
+
+
+def test_grid_anchor_has_no_default(toy_seq, tmp_path):
+    with pytest.raises(TypeError, match="anchor"):
+        evaluate_density_bins(
+            tmp_path,
+            "t",
+            toy_seq.parent,
+            pd.DataFrame(),
+            "MOT20",
+            frame_bins=[0],
+            grid_bins=[0],
+            rows=1,
+            cols=1,
         )

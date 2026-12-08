@@ -21,6 +21,7 @@ from odins_eye.eval.trackeval_runner import COMBINED, mot_challenge_dataset
 from odins_eye.io.seqinfo import SeqInfo, read_seqinfo
 
 COUNT_COLUMNS = ["samples", "gt_people", "FN", "FP", "IDSW"]
+ANCHORS = ("center", "bottom_center")  # where a box sits in the grid; ADR-005 uses bottom_center
 
 
 @dataclass
@@ -37,9 +38,11 @@ def _bin_labels(edges: Sequence[int]) -> list[str]:
     return [*labels, f"{edges[-1]}+"]
 
 
-def _cells(boxes: np.ndarray, info: SeqInfo, rows: int, cols: int) -> np.ndarray:
-    # TrackEval uses MOT (left, top, width, height). Clip centers to the image grid.
-    xy = (boxes[:, :2] + boxes[:, 2:] / 2) / (info.im_width, info.im_height)
+def _cells(boxes: np.ndarray, info: SeqInfo, rows: int, cols: int, anchor: str) -> np.ndarray:
+    # TrackEval uses MOT (left, top, width, height). Clip anchors to the image grid.
+    # bottom_center = the feet (x center, box bottom), the person's position on the ground.
+    y_frac = 0.5 if anchor == "center" else 1.0
+    xy = (boxes[:, :2] + boxes[:, 2:] * (0.5, y_frac)) / (info.im_width, info.im_height)
     cells = np.floor(xy * (cols, rows)).astype(int).clip(0, (cols - 1, rows - 1))
     return cells[:, 1] * cols + cells[:, 0]
 
@@ -69,6 +72,7 @@ def _sequence_bins(
     grid_bins: Sequence[int],
     rows: int,
     cols: int,
+    anchor: str,
 ) -> tuple[_BinnedObservations, _BinnedObservations]:
     frames = _BinnedObservations(np.zeros((len(frame_bins), len(COUNT_COLUMNS)), dtype=int), [], [])
     grids = _BinnedObservations(np.zeros((len(grid_bins), len(COUNT_COLUMNS)), dtype=int), [], [])
@@ -97,8 +101,8 @@ def _sequence_bins(
         frames.gt_bins.append(np.full(len(gt_ids), frame_bin))
         frames.tracker_bins.append(np.full(len(tracker_ids), frame_bin))
 
-        gt_cells = _cells(gt_boxes, info, rows, cols)
-        tracker_cells = _cells(tracker_boxes, info, rows, cols)
+        gt_cells = _cells(gt_boxes, info, rows, cols, anchor)
+        tracker_cells = _cells(tracker_boxes, info, rows, cols, anchor)
         occupancy = np.bincount(gt_cells, minlength=rows * cols)
         cell_bins = np.searchsorted(grid_bins, occupancy, side="right") - 1
         gt_grid_bins = cell_bins[gt_cells]
@@ -169,19 +173,23 @@ def evaluate_density_bins(
     grid_bins: Sequence[int],
     rows: int,
     cols: int,
+    anchor: str,
 ) -> tuple[pd.DataFrame, pd.DataFrame]:
     """Return frame and grid tables with per-sequence and pooled metrics.
 
     Use the MOT files written by evaluate_tracks so both passes see the same boxes.
     For the grid, assign a CLEAR-matched prediction to its GT box's bin and an
-    unmatched prediction to its own center's bin. TrackEval then scores the
+    unmatched prediction to its own anchor's bin. TrackEval then scores the
     selected observations with its usual HOTA thresholds and IDF1 matching.
-    Every frame and cell, including empty ones, is a sample.
+    Every frame and cell, including empty ones, is a sample. `anchor` (no default, ADR-005)
+    picks the point that places a box in a cell: "center" or "bottom_center" (the feet).
     """
     from trackeval.metrics import HOTA, Identity
 
     if rows < 1 or cols < 1:
         raise ValueError("Density grid rows and columns must be positive.")
+    if anchor not in ANCHORS:
+        raise ValueError(f"anchor must be one of {ANCHORS}, got {anchor!r}")
     labels = (_bin_labels(frame_bins), _bin_labels(grid_bins))
     seqs = metrics.index.drop(COMBINED).tolist()
     dataset = mot_challenge_dataset(trackers_folder, tracker_name, gt_folder, seqs, benchmark)
@@ -192,7 +200,7 @@ def evaluate_density_bins(
         raw = dataset.get_raw_seq_data(tracker_name, seq)
         data = dataset.get_preprocessed_seq_data(raw, "pedestrian")
         info = read_seqinfo(gt_folder / seq)
-        binned = _sequence_bins(data, info, frame_bins, grid_bins, rows, cols)
+        binned = _sequence_bins(data, info, frame_bins, grid_bins, rows, cols, anchor)
         expected = metrics.loc[seq, ["GT_Dets", "FN", "FP", "IDSW"]].to_numpy(dtype=np.int64)
         for scope, (observations, samples) in enumerate(
             zip(binned, (info.seq_length, info.seq_length * rows * cols), strict=True)
