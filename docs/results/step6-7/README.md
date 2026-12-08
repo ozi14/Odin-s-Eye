@@ -12,9 +12,10 @@
 |---|---|
 | Inputs | GT `gt.txt` class 1 + 7 (1,261,469 boxes); the 6 tracking runs of Step 4 (BoT-SORT, ByteTrack, OC-SORT; profiles A, B) on `yolo26m_ft1_v3_1280` |
 | Crowd state | `scripts/40_crowd_state.py`, G = 16 (main) and G = 8 (sensitivity), 1 s windows (L = 25 frames from `seqinfo.ini`), velocity for tracks with ≥ 10 frames in a window, moving if speed ≥ 0.1 body heights / s; τ = 0.05 and 0.2 for GT and BoT-SORT A at G = 16 only |
+| Perfect-detector check | the 3 trackers (profile A) on GT class 1 + 7 boxes as detections (`detections=gt_people`, score 1.0, IDs removed), then the same crowd state and E2 at G = 16 and 8 |
 | Windows | 17 / 111 / 96 / 132 per sequence (356 in total); 4 / 7 / 5 / 15 trailing frames dropped |
 | E2 | `scripts/92_e2.py`; bins on GT only; every feature scored only where both sides pass its mask |
-| Code | crowd state at `ee94059` (18 runs, clean), E2 at `bbfdb11` (clean; the encoder is unchanged since `ee94059`); every E2 input matches a crowd-state output by sha256 (`provenance.json`) |
+| Code | crowd state at `ee94059` (18 runs, clean); perfect-detector tracking and crowd state (9 runs) and E2 at `715b179` (clean; the encoder is unchanged since `ee94059`); every E2 input matches a crowd-state output by sha256 (`provenance.json`) |
 | Compute | Mac M4 Max; all 18 crowd-state runs took 23 s, E2 4 s |
 
 Unless noted, numbers are COMBINED (cells pooled over the 4 sequences, so MOT20-05 weighs most) for
@@ -124,14 +125,44 @@ Share of GT track-windows with a velocity that are labelled stationary:
 
 Class 7 has 102 / 444 / 896 / 3,619 track-windows, class 1 has 794 / 6,245 / 12,645 / 25,966.
 
+### Perfect-detector check: how much of the error is the tracker's?
+
+The trackers were rerun with every GT person (class 1 + 7) given as a detection, so detection errors
+are zero and what remains comes from the tracker. Tracks kept 99.6–99.9 % of the 1,261,469 input
+boxes (ByteTrack 1,259,475, OC-SORT 1,255,931, BoT-SORT 1,259,626).
+
+| Metric (G = 16 unless noted) | BoT-SORT A, real detections | BoT-SORT A, GT boxes | ByteTrack A, GT boxes | OC-SORT A, GT boxes |
+|---|---|---|---|---|
+| People per frame, mean relative error | 21.4 % | 0.15 % | 0.16 % | 0.45 % |
+| Cell count bias, [2, 4) | −0.85 | −0.004 | −0.004 | −0.008 |
+| Cell count bias, 4+ ⚠️ | −2.53 | −0.008 | −0.008 | −0.006 |
+| Flow coverage, (0, 1) / [1, 2) / [2, 4) | 0.72 / 0.86 / 0.88 | 0.98 / 1.00 / 1.00 | 0.98 / 1.00 / 1.00 | 0.99 / 1.00 / 1.00 |
+| Median angle error, [1, 2) / [2, 4) | 6.1° / 8.2° | 0.20° / 0.19° | 0.20° / 0.18° | 0.00° / 0.00° |
+| Births pred / GT, interior cells | 5.31 | 0.98 | 0.98 | 0.97 |
+| Deaths pred / GT, interior cells | 4.16 | 0.98 | 0.98 | 0.98 |
+
+At G = 8 (BoT-SORT A, bins [2, 4) and [4, 8)), MAE / GT mean of the other features drops from
+0.36–0.90 with real detections to 0.01–0.04 with GT boxes (speed std 0.02 / 0.01, divergence 0.04 /
+0.04, curl 0.03 / 0.03, entropy 0.03 / 0.02, counter-flow 0.04 / 0.04, stationary 0.01 / 0.01).
+OC-SORT's zero angle error is expected: for a matched track it writes the observed box (here the GT
+box), while ByteTrack and BoT-SORT write the Kalman-filtered box.
+
 ## Findings
+
+0. **Almost all of the crowd-state error comes from detection, not from the tracker implementation.**
+   With GT boxes as detections, the same tracker code gives a 0.15–0.45 % count error, flow coverage
+   ≥ 0.97 (≥ 0.999 from one person per cell up), sub-degree angle errors and births / deaths within
+   4 % of GT over all cells (border deaths up to 7 % for ByteTrack). With
+   the real detections the same code gives 21–33 % count error. The tracker adds little error on its
+   own; the fragmentation seen with real detections (finding 4) appears only when detections are
+   missing, i.e. the trackers cannot bridge the detection gaps in dense crowds.
 
 1. **Counts are biased low, and the bias grows with density.** The cell-count error is almost all
    bias in the occupied bins (MAE 0.90 vs bias −0.85 in [2, 4)), and every window of every tracker
    undercounts: by 21.4 % of the people per frame for BoT-SORT A over all windows, 15.8 % in MOT20-03 up
-   to 26.6 % in MOT20-05. This is consistent with the detection misses of Step 3 and the FN growth with
-   local density in Step 4; E2 does not separate missed detections from track gaps (Limitations). A
-   systematic bias could in principle
+   to 26.6 % in MOT20-05. The perfect-detector check (finding 0) puts nearly all of it on the
+   detections (missed people and the gaps they leave in tracks), consistent with the Step 3 recall and
+   the FN growth with local density in Step 4. A systematic bias could in principle
    be corrected with a density-dependent factor, but fitting one would need data outside these four
    sequences; it was not done.
 2. **Flow direction is measured well where the tracker sees people** (BoT-SORT A). Median angle errors
@@ -152,7 +183,9 @@ Class 7 has 102 / 444 / 896 / 3,619 track-windows, class 1 has 794 / 6,245 / 12,
    well.
 4. **Predicted births and deaths measure track fragmentation, not people entering or leaving.**
    At G = 16, births at the image border match GT (0.94–1.04 ×), but interior births are 4.5–5.4 × GT
-   and interior deaths 3.7–4.3 ×, which points to tracks breaking inside the crowd and restarting. Fewer
+   and interior deaths 3.7–4.3 ×, which points to tracks breaking inside the crowd and restarting; with
+   GT boxes as detections the interior ratios fall to 0.97–0.98 ×, so the breaks follow missed
+   detections. Fewer
    deaths at the border (0.56–0.70 ×) fit the same reading (a track ending before the person leaves),
    but E2 does not test it per track. Profile B (stricter track start)
    lowers the interior ratios for BoT-SORT and ByteTrack (5.3 → 4.5 births). Using f10 / f11 as entry /
@@ -178,7 +211,7 @@ Class 7 has 102 / 444 / 896 / 3,619 track-windows, class 1 has 794 / 6,245 / 12,
 - Pixel units without a homography: densities, speeds (px/s) and divergence cannot be compared across
   sequences or with metric crowd-safety thresholds.
 - Predicted tracks are not interpolated across gaps (ADR-006), so the count error includes track gaps
-  as well as missed detections; 5.9–7.7 % of predicted track-windows for BoT-SORT and ByteTrack
+  as well as missed detections (the perfect-detector check bounds the tracker's own share at < 0.5 %); 5.9–7.7 % of predicted track-windows for BoT-SORT and ByteTrack
   (10.4–16.8 % for OC-SORT) are too short for a velocity, against 2.2–2.8 % for GT (G = 16,
   `crowd_state_summary.csv`).
 - Bottom-row flow is biased toward zero vertical motion because MOT20 boxes are cut at the image edge
@@ -206,11 +239,11 @@ Class 7 has 102 / 444 / 896 / 3,619 track-windows, class 1 has 794 / 6,245 / 12,
 
 | File | Content |
 |---|---|
-| `e2_counts.csv` | f0 error per tag, tracker, sequence (+ COMBINED), GT cell bin: cells, MAE, bias, p50 / p90 / p95 |
+| `e2_counts.csv` | f0 error per tag, detections (`yolo26m_ft1_v3_1280` or `gt_people`), tracker, sequence (+ COMBINED), GT cell bin: cells, MAE, bias, p50 / p90 / p95 |
 | `e2_windows.csv` | total_count error per GT people-per-frame bin |
 | `e2_flow.csv` | GT-moving cells, coverage, angle and speed errors, GT median speed |
 | `e2_features.csv` | f4–f9: both-valid cells, mask agreement, MAE, GT mean \|value\| |
 | `e2_births_deaths.csv` | births / deaths, GT vs predicted, border vs interior |
 | `e2_tau_check.csv` | share of GT class 1 / class 7 track-windows labelled stationary per τ |
 | `crowd_state_summary.csv` | per crowd-state run and sequence: windows, dropped frames, mask shares, births, deaths |
-| `provenance.json` | crowd-state runs (commit, inputs with sha256) and E2 inputs with the run that wrote each |
+| `provenance.json` | perfect-detector tracking runs, crowd-state runs (commit, inputs with sha256) and E2 inputs with the run that wrote each |

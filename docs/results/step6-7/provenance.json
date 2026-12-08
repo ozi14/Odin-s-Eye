@@ -1,8 +1,142 @@
 {
   "e2_run": "20261207_e2_mot20",
   "e2_commit": {
-    "commit": "bbfdb11fc172238daf6571af69a84858e7021023",
+    "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
     "dirty": false
+  },
+  "tracking_runs_gt_people": {
+    "20261207_track_botsort_A__gt_people": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c",
+          "rows": 22444
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de",
+          "rows": 165870
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28",
+          "rows": 335968
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17",
+          "rows": 737187
+        }
+      },
+      "outputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-01.parquet",
+          "sha256": "098f82e21bcfe550976293b69619063920d08639dad9ea3e35eb88070b22231f"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-02.parquet",
+          "sha256": "7776e6d5e5b67cd4f792d115b156deb171a99f499ec33999922125907355cdc4"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-03.parquet",
+          "sha256": "f3ce60f9ed4642d9b6ae36591a5442f6d7c9581269d9b70240fc6f2ce268e11b"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-05.parquet",
+          "sha256": "5f169f5c6934004ec23098d5e52d382d80086d4164248af0b6bde494281ac927"
+        }
+      }
+    },
+    "20261207_track_bytetrack_A__gt_people": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c",
+          "rows": 22444
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de",
+          "rows": 165870
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28",
+          "rows": 335968
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17",
+          "rows": 737187
+        }
+      },
+      "outputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-01.parquet",
+          "sha256": "2d02cec96a5f93dd1966de44fa9cb914bb68da43b2d0351552a69d69554cfceb"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-02.parquet",
+          "sha256": "79b9001eca2b9e1d836164f38674004e350b9636d4a3a1d072b67582ad4dfb8e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-03.parquet",
+          "sha256": "d66b76073e07626a95a0d239a2115dc5a1961312e1dd3658b5600aae4b7fe033"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-05.parquet",
+          "sha256": "b33a97c30dd56902d6374bca891168ddeca1cf3c1e94b6954045fa1ccc73285e"
+        }
+      }
+    },
+    "20261207_track_ocsort_A__gt_people": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c",
+          "rows": 22444
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de",
+          "rows": 165870
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28",
+          "rows": 335968
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17",
+          "rows": 737187
+        }
+      },
+      "outputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-01.parquet",
+          "sha256": "0d38c8bd81c63385eda6665e3369d30b2600acfa8c290a6bca5ae9077584d636"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-02.parquet",
+          "sha256": "5c14e9f693e00340a231730bfdce8deb6024546248250a2bd44401d264067b5e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-03.parquet",
+          "sha256": "5975a45f46097e88f2b4152d0840e5b4f709230d8a9c0b24d52299253d3c17bf"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-05.parquet",
+          "sha256": "c174f2152affbb8ad4defd3492aacc7a0a9013745ddf454dd50f7df721efa613"
+        }
+      }
+    }
   },
   "crowd_state_runs": {
     "20261207_crowd_g16_w1s_n10_tau0.05__gt": {
@@ -68,6 +202,72 @@
         "MOT20-05": {
           "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
           "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-01.parquet",
+          "sha256": "098f82e21bcfe550976293b69619063920d08639dad9ea3e35eb88070b22231f"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-02.parquet",
+          "sha256": "7776e6d5e5b67cd4f792d115b156deb171a99f499ec33999922125907355cdc4"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-03.parquet",
+          "sha256": "f3ce60f9ed4642d9b6ae36591a5442f6d7c9581269d9b70240fc6f2ce268e11b"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-05.parquet",
+          "sha256": "5f169f5c6934004ec23098d5e52d382d80086d4164248af0b6bde494281ac927"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-01.parquet",
+          "sha256": "2d02cec96a5f93dd1966de44fa9cb914bb68da43b2d0351552a69d69554cfceb"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-02.parquet",
+          "sha256": "79b9001eca2b9e1d836164f38674004e350b9636d4a3a1d072b67582ad4dfb8e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-03.parquet",
+          "sha256": "d66b76073e07626a95a0d239a2115dc5a1961312e1dd3658b5600aae4b7fe033"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-05.parquet",
+          "sha256": "b33a97c30dd56902d6374bca891168ddeca1cf3c1e94b6954045fa1ccc73285e"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-01.parquet",
+          "sha256": "0d38c8bd81c63385eda6665e3369d30b2600acfa8c290a6bca5ae9077584d636"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-02.parquet",
+          "sha256": "5c14e9f693e00340a231730bfdce8deb6024546248250a2bd44401d264067b5e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-03.parquet",
+          "sha256": "5975a45f46097e88f2b4152d0840e5b4f709230d8a9c0b24d52299253d3c17bf"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-05.parquet",
+          "sha256": "c174f2152affbb8ad4defd3492aacc7a0a9013745ddf454dd50f7df721efa613"
         }
       }
     },
@@ -266,6 +466,72 @@
         "MOT20-05": {
           "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
           "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-01.parquet",
+          "sha256": "098f82e21bcfe550976293b69619063920d08639dad9ea3e35eb88070b22231f"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-02.parquet",
+          "sha256": "7776e6d5e5b67cd4f792d115b156deb171a99f499ec33999922125907355cdc4"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-03.parquet",
+          "sha256": "f3ce60f9ed4642d9b6ae36591a5442f6d7c9581269d9b70240fc6f2ce268e11b"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-05.parquet",
+          "sha256": "5f169f5c6934004ec23098d5e52d382d80086d4164248af0b6bde494281ac927"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-01.parquet",
+          "sha256": "2d02cec96a5f93dd1966de44fa9cb914bb68da43b2d0351552a69d69554cfceb"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-02.parquet",
+          "sha256": "79b9001eca2b9e1d836164f38674004e350b9636d4a3a1d072b67582ad4dfb8e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-03.parquet",
+          "sha256": "d66b76073e07626a95a0d239a2115dc5a1961312e1dd3658b5600aae4b7fe033"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-05.parquet",
+          "sha256": "b33a97c30dd56902d6374bca891168ddeca1cf3c1e94b6954045fa1ccc73285e"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-01.parquet",
+          "sha256": "0d38c8bd81c63385eda6665e3369d30b2600acfa8c290a6bca5ae9077584d636"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-02.parquet",
+          "sha256": "5c14e9f693e00340a231730bfdce8deb6024546248250a2bd44401d264067b5e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-03.parquet",
+          "sha256": "5975a45f46097e88f2b4152d0840e5b4f709230d8a9c0b24d52299253d3c17bf"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-05.parquet",
+          "sha256": "c174f2152affbb8ad4defd3492aacc7a0a9013745ddf454dd50f7df721efa613"
         }
       }
     },
@@ -1265,6 +1531,294 @@
       "sha256": "ff699fa7a49bea7f0817acd0763c0bad0c58258ab5d33b7e45e391b0984948bd",
       "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
       "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-01.parquet": {
+      "sha256": "9eda4c4f7a2a986fce43aa07baaf400fc95a88723154335dd31d98e247bf4959",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-01_global.parquet": {
+      "sha256": "9b39785f6336f27cecb4f46dffd4e2b46429945c8108f61ee66271574b57cdf2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-02.parquet": {
+      "sha256": "c1c2946b2885fb0ac90049daf188014163936d169d4eb10636e78573ac299717",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-02_global.parquet": {
+      "sha256": "ef343dbf5da715cfdb1f2427484ff4770ab77f9e1dc34d031f211b4c4b63bdf1",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-03.parquet": {
+      "sha256": "27e48931930c716ca3c440251a8e1a3fef0885baef46977fa069a1d9ca121194",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-03_global.parquet": {
+      "sha256": "1204fc836bcc7ab52471b9db57cdf32bfe6430df788269d26c65cc30cf0a8dc0",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-05.parquet": {
+      "sha256": "cc3e1c15b70a508af03b8f2e9154226dd35d767741a9d9e3bb238699fab7ef34",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-05_global.parquet": {
+      "sha256": "13e4b24ee34c05302684fb994b3797c20ed421bdd3b54e30dba531fad0ee13bf",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-01.parquet": {
+      "sha256": "b097653b18a7fe38fa5b2559dd7e2d98307b32a9e83a4b5137d575125e9983e3",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-01_global.parquet": {
+      "sha256": "9c28c22bc32c253e69a6a77ec5d24334def026421db6c65752757ecf4712da6b",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-02.parquet": {
+      "sha256": "608aafd8e677421cb50398e9a019f45b428945cb87c4e206076789344737c32a",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-02_global.parquet": {
+      "sha256": "1ad447c57a0d401609f0ae5a33506624ef19ae8f4655da7bfce29a7d6c84198f",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-03.parquet": {
+      "sha256": "7964a88da53065a93adc4a8c37bf3e3078686acae156fc0ef00ba722b79b9f76",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-03_global.parquet": {
+      "sha256": "82d2315f64a3c06b6101d6eae905ad09de096cbf8c739c66eea03d2a769272b2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-05.parquet": {
+      "sha256": "039d9e481bddae1b9b84f138de95499ad7d52d33a7711a1bb5674d611731af9c",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-05_global.parquet": {
+      "sha256": "7dbd1a5456bca825a6ceabea92d2e2f9505fb4d5a0699f45a379834c745695db",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-01.parquet": {
+      "sha256": "6ae9f7fc79b8cdaf1292c2c778734ae846d3bff7e6d46e3d84f052e1037309db",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-01_global.parquet": {
+      "sha256": "af0feb2e7a491b7c291a863d3600350ca350ec60893314f8a85aa3bdb9d145ff",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-02.parquet": {
+      "sha256": "99c904527c98cd0df7a1737dbbbb268f9c98cd3f7bf70eb487be6986a2f3d880",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-02_global.parquet": {
+      "sha256": "95be1307a0c9112e24b86e47fcd48055b5916cfca2aac300e90d6bb9fbd36226",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-03.parquet": {
+      "sha256": "b31fff9771ca3d7f159b3ceab8c40c9f58b349f1992393fe3e0ed969fb2f0917",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-03_global.parquet": {
+      "sha256": "c5bd9be458a267dd9b036754c4014d7d7f5434bfda7169fe9831748f9700fcd4",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-05.parquet": {
+      "sha256": "b99bd6bf3d334932503d9cdadde80678ede4ea719ed2d1b5d9b353fa5e0440dd",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-05_global.parquet": {
+      "sha256": "aa18f5cbb5ac0c4410648b0977222e8b760c17c27b5186113b57fd1fbabef0d3",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-01.parquet": {
+      "sha256": "ba55305897d75a523024dd5111a49ef828671be46e105285e7d1108cd1041d60",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-01_global.parquet": {
+      "sha256": "a1be61a0cc120ed9b537e967b9cb6352496bac88f89030da3eec23e093f21d94",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-02.parquet": {
+      "sha256": "c2be2291dc91ab46178c4b01bdbc9595a50d80d2a65dbb5f9138453c5f46be05",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-02_global.parquet": {
+      "sha256": "262a9c886320d11070487298b62e600920ec5d97510975651fea83f98cf05289",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-03.parquet": {
+      "sha256": "1e51b97fe382cf53f822039b05ea2747f3d76a709dd8172e6418efd4c339456c",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-03_global.parquet": {
+      "sha256": "8e713c5e848c2abdc3c8efe0e9faeb51403b06cc837c85c02bad239e16fba491",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-05.parquet": {
+      "sha256": "1f7dd08c25df0bdb5c6e1affc4ff9a4cb222597a3319275d4754ea5958b33841",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-05_global.parquet": {
+      "sha256": "5cee617530a3f6347a55daa28941ef263743f88b2ce534e70bedef2bcf08a019",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-01.parquet": {
+      "sha256": "daa5296002d92c3ad10857762e3cc84198c28436789927d9edd65afff7278d4f",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-01_global.parquet": {
+      "sha256": "1f6d03926adaafe736f01dd3cc946a06b6bf7c71ed999b9220b495a7fec25af6",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-02.parquet": {
+      "sha256": "43f51816bfb945e9bff9c9ba4bbaf4989614017c4054b6d009715581572b35c0",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-02_global.parquet": {
+      "sha256": "d376dfa2905edf039d9358e8b33deb32532375077e35e2378dc3018a2833f2a7",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-03.parquet": {
+      "sha256": "5c6a3a5dbd97f4045f0000e8a1b912d4e1c3b582e81ea06db2fb41e3af360df9",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-03_global.parquet": {
+      "sha256": "8b1c11141ac2cb74dfc1b0118b1dee8ad71516b41d48839873500fe024e2b866",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-05.parquet": {
+      "sha256": "f9619ab3fb6c0c151770678fb697288744147029816b8caa79bde5849fe48e05",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-05_global.parquet": {
+      "sha256": "b33829e989819a2fcb5002f66efd8e3864c3a3c1b41ce220a15c7f05ab788cfe",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-01.parquet": {
+      "sha256": "f3e0d529238c76fb65e5fa9ae36afb02efa3f978dca9426d43377c4a74dbc81e",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-01_global.parquet": {
+      "sha256": "e5b6f831ba5717dc85321bbc88faa4f4757584fc169776eb49fac5691a619095",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-02.parquet": {
+      "sha256": "77616a92c0cdd6d3b79ff94d396d2f0c810a4f4eca53d66c26e67be5d773a46d",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-02_global.parquet": {
+      "sha256": "c00914b4235a87ecc2fb28dd9f2f45473097439576e09d3521d6ce539d3565f9",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-03.parquet": {
+      "sha256": "0875c727dd24232ee73732c085de2990aceece19ed9a53cb9294c30e49f522e4",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-03_global.parquet": {
+      "sha256": "f7dbb81dacccbb7f3da2bbcf43e1edf30e7a50edd817c30729f0e4840faea204",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-05.parquet": {
+      "sha256": "8a63bc3a01e1db48ff862b5d862dbdc75b60919fd1a5055a7eb579636c0dea47",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-05_global.parquet": {
+      "sha256": "c0d17eba8a6a78e316982f9abd5e09cc7f501c4158820e3e57072b193971e09a",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
       "dirty": false
     }
   }
