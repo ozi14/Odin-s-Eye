@@ -16,6 +16,8 @@ MOT20 train; class 6 is a non-motorised vehicle, not a person.
 
 ## Decision
 1. **Anchor: bottom-center everywhere** (A1): x = box center, y = box bottom, clipped to the image.
+   This is the Design Report §7.2 M2 rule for body boxes; head tracks (`anchor = head` in `tracks-1.0`,
+   not used in Phase 1) use the box center, as in `viz/grid.py`.
    E1 grid tables are regenerated with it (`density.anchor: bottom_center`; the function has no default,
    so every caller states its anchor). Crowd state, E2 and the visualisation use the same point.
 2. **Crowd-state ground truth = all people** (G2): GT rows with class 1 (pedestrian) or class 7 (static
