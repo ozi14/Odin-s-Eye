@@ -22,8 +22,8 @@ against ground truth. Offline only. No face recognition, no identification of in
 
 | Person | Workstream | Responsibilities | Main folders |
 |---|---|---|---|
-| **Taha Oğuzhan Uçar** (lead) | Perception + crowd state + integration | Detector and trackers (M1) on Explorer HPC, crowd-state encoder (M2), frozen data formats, code review, final integration | `src/odins_eye/perception/`, `src/odins_eye/crowd_state/`, `src/odins_eye/io/` |
-| **Jinsha Lu** | Evaluation | Tracking metrics on all four MOT20 sequences (E1), results by crowd density, crowd-state error tables (E2), failure-analysis statistics (Q3) | `src/odins_eye/eval/`, `scripts/9x_*.py` |
+| **Taha Oğuzhan Uçar** (lead) | Perception + crowd state + crowd-state evaluation + integration | Detector and trackers (M1), crowd-state encoder (M2), crowd-state error tables (E2), frozen data formats, code review, final integration | `src/odins_eye/perception/`, `src/odins_eye/crowd_state/`, `src/odins_eye/io/`, `src/odins_eye/eval/crowd_state_error.py` |
+| **Jinsha Lu** | Tracking evaluation | Tracking metrics on all four MOT20 sequences (E1), results by crowd density, failure-analysis statistics (Q3) | `src/odins_eye/eval/`, `scripts/9x_*.py` |
 | **Shourya Kumar Srivastava** | Infrastructure + visuals | CI (ruff + pytest on every PR), Hydra configs, SLURM job templates, density/flow heatmaps over video, demo video | `.github/`, `configs/`, `slurm/`, `src/odins_eye/viz/` |
 
 Taha may also contribute to any workstream. Every workstream can start **now** without waiting for
@@ -34,9 +34,11 @@ the tracker: use the ground truth as fake predictions (see [Working before the t
 ## Pipeline and status
 
 ```
-video ─► M1 Perception (detect + track) ─► tracks.parquet ─► M2 Crowd state ─► crowd_state.parquet
-                         │                                         │
-                         └──────────► Evaluation (TrackEval, crowd-state error) ◄───┘
+video ─► M1 detect ─► detections-1.0 ─► M1 track ─► tracks-1.0 ─► M2 crowd state ─► crowd_state-1.0
+         (step 3)                        (step 4)       │             (step 6)        crowd_global-1.0
+                                                        ▼                                   │
+                                     E1: TrackEval vs MOT20 GT (step 5)                     ▼
+                                                                  E2: pred vs GT crowd state (step 7)
 ```
 
 | # | Step | Output | Owner | Status |
@@ -48,7 +50,7 @@ video ─► M1 Perception (detect + track) ─► tracks.parquet ─► M2 Crow
 | 4 | Tracking | ByteTrack, OC-SORT, BoT-SORT (BoxMOT, motion only) → `tracks-1.0` (ADR-004, [results](docs/results/step4/README.md)) | Taha | ✅ done (adapter verified on GT input; ByteTrack at its published ceiling) |
 | 5 | **E1** tracker comparison | HOTA / IDF1 / IDSW tables by frame and local density ([results](docs/results/step4/README.md)) | Jinsha (scorer), Taha (runs) | ✅ done (best HOTA 55.8, BoT-SORT) |
 | 6 | M2 crowd state | `crowd_state-1.0` (16×16 grid, 12 features per cell + masks, 1-s windows; ADR-006) | Taha | ✅ done (GT + 6 trackers, G = 16 and 8) |
-| 7 | **E2** crowd-state accuracy | predicted vs GT crowd-state error by density, plus a perfect-detector check ([results](docs/results/step6-7/README.md)) | Taha (Jinsha review) | ✅ done (BoT-SORT A: count −21 % per frame, flow angle 4–8° median; with GT boxes as detections the trackers add < 0.5 % count error) |
+| 7 | **E2** crowd-state accuracy | predicted vs GT crowd-state error by density, plus a perfect-detector check ([results](docs/results/step6-7/README.md)) | Taha | ✅ done (BoT-SORT A: count −21 % per frame, flow angle 4–8° median; with GT boxes as detections the trackers add < 0.5 % count error) |
 | 8 | Visuals + demo | heatmaps, flow overlays, demo video, failure examples (Q3) | Shourya (tool, Q3 examples), Taha (demo) | 🟡 tool merged (#4); demo video Dec 8; GT mode to include class 7 (ADR-005); Q3 examples open |
 | 9 | Presentation | slides + results from steps 3–7 | Team | ⬜ 10–13 Dec |
 
