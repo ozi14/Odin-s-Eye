@@ -66,7 +66,9 @@ def main(cfg: DictConfig) -> None:
     name = f"{cfg.tracker.name}_{cfg.profile}"
     shared = OmegaConf.to_container(cfg.shared if cfg.profile == "A" else cfg.tracker.published)
     specific = OmegaConf.to_container(cfg.tracker.specific)
-    out_dir = PROJECT_ROOT / cfg.out_dir / cfg.detections / name
+    out_dir = (PROJECT_ROOT / cfg.out_dir / cfg.detections / name).resolve()
+    if not out_dir.is_relative_to(PROJECT_ROOT):  # run records store repo-relative paths
+        raise SystemExit(f"out_dir must be inside the repository, got {out_dir}")
     if out_dir.exists() and any(out_dir.glob("*.parquet")):
         if not cfg.overwrite:
             raise SystemExit(f"{out_dir.relative_to(PROJECT_ROOT)} exists; set overwrite=true")
