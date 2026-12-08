@@ -1,0 +1,1825 @@
+{
+  "e2_run": "20261207_e2_mot20",
+  "e2_commit": {
+    "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+    "dirty": false
+  },
+  "tracking_runs_gt_people": {
+    "20261207_track_botsort_A__gt_people": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c",
+          "rows": 22444
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de",
+          "rows": 165870
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28",
+          "rows": 335968
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17",
+          "rows": 737187
+        }
+      },
+      "outputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-01.parquet",
+          "sha256": "098f82e21bcfe550976293b69619063920d08639dad9ea3e35eb88070b22231f"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-02.parquet",
+          "sha256": "7776e6d5e5b67cd4f792d115b156deb171a99f499ec33999922125907355cdc4"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-03.parquet",
+          "sha256": "f3ce60f9ed4642d9b6ae36591a5442f6d7c9581269d9b70240fc6f2ce268e11b"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-05.parquet",
+          "sha256": "5f169f5c6934004ec23098d5e52d382d80086d4164248af0b6bde494281ac927"
+        }
+      }
+    },
+    "20261207_track_bytetrack_A__gt_people": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c",
+          "rows": 22444
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de",
+          "rows": 165870
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28",
+          "rows": 335968
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17",
+          "rows": 737187
+        }
+      },
+      "outputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-01.parquet",
+          "sha256": "2d02cec96a5f93dd1966de44fa9cb914bb68da43b2d0351552a69d69554cfceb"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-02.parquet",
+          "sha256": "79b9001eca2b9e1d836164f38674004e350b9636d4a3a1d072b67582ad4dfb8e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-03.parquet",
+          "sha256": "d66b76073e07626a95a0d239a2115dc5a1961312e1dd3658b5600aae4b7fe033"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-05.parquet",
+          "sha256": "b33a97c30dd56902d6374bca891168ddeca1cf3c1e94b6954045fa1ccc73285e"
+        }
+      }
+    },
+    "20261207_track_ocsort_A__gt_people": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c",
+          "rows": 22444
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de",
+          "rows": 165870
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28",
+          "rows": 335968
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17",
+          "rows": 737187
+        }
+      },
+      "outputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-01.parquet",
+          "sha256": "0d38c8bd81c63385eda6665e3369d30b2600acfa8c290a6bca5ae9077584d636"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-02.parquet",
+          "sha256": "5c14e9f693e00340a231730bfdce8deb6024546248250a2bd44401d264067b5e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-03.parquet",
+          "sha256": "5975a45f46097e88f2b4152d0840e5b4f709230d8a9c0b24d52299253d3c17bf"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-05.parquet",
+          "sha256": "c174f2152affbb8ad4defd3492aacc7a0a9013745ddf454dd50f7df721efa613"
+        }
+      }
+    }
+  },
+  "crowd_state_runs": {
+    "20261207_crowd_g16_w1s_n10_tau0.05__gt": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c"
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de"
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28"
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-01.parquet",
+          "sha256": "a35e1e8e4dae92e916b0aa9645b55ce0dde722f3b78474b3e1da4f05c3c22a30"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-02.parquet",
+          "sha256": "0661fe9a864f2c4c09dfc15108e3127e8f62a845644e2b2e84e57df3d8de20f2"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-03.parquet",
+          "sha256": "7e1f6c9e8c1a44ebb440f571651edf0aa3155d03bf7ed2f6944acb7b76f49686"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-05.parquet",
+          "sha256": "8b68c71709827f5e8281a3bb2e9964526082d49028053920fa997a094bd0c0d4"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__gt": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c"
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de"
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28"
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-01.parquet",
+          "sha256": "098f82e21bcfe550976293b69619063920d08639dad9ea3e35eb88070b22231f"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-02.parquet",
+          "sha256": "7776e6d5e5b67cd4f792d115b156deb171a99f499ec33999922125907355cdc4"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-03.parquet",
+          "sha256": "f3ce60f9ed4642d9b6ae36591a5442f6d7c9581269d9b70240fc6f2ce268e11b"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-05.parquet",
+          "sha256": "5f169f5c6934004ec23098d5e52d382d80086d4164248af0b6bde494281ac927"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-01.parquet",
+          "sha256": "2d02cec96a5f93dd1966de44fa9cb914bb68da43b2d0351552a69d69554cfceb"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-02.parquet",
+          "sha256": "79b9001eca2b9e1d836164f38674004e350b9636d4a3a1d072b67582ad4dfb8e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-03.parquet",
+          "sha256": "d66b76073e07626a95a0d239a2115dc5a1961312e1dd3658b5600aae4b7fe033"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-05.parquet",
+          "sha256": "b33a97c30dd56902d6374bca891168ddeca1cf3c1e94b6954045fa1ccc73285e"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-01.parquet",
+          "sha256": "0d38c8bd81c63385eda6665e3369d30b2600acfa8c290a6bca5ae9077584d636"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-02.parquet",
+          "sha256": "5c14e9f693e00340a231730bfdce8deb6024546248250a2bd44401d264067b5e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-03.parquet",
+          "sha256": "5975a45f46097e88f2b4152d0840e5b4f709230d8a9c0b24d52299253d3c17bf"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-05.parquet",
+          "sha256": "c174f2152affbb8ad4defd3492aacc7a0a9013745ddf454dd50f7df721efa613"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-01.parquet",
+          "sha256": "a35e1e8e4dae92e916b0aa9645b55ce0dde722f3b78474b3e1da4f05c3c22a30"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-02.parquet",
+          "sha256": "0661fe9a864f2c4c09dfc15108e3127e8f62a845644e2b2e84e57df3d8de20f2"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-03.parquet",
+          "sha256": "7e1f6c9e8c1a44ebb440f571651edf0aa3155d03bf7ed2f6944acb7b76f49686"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-05.parquet",
+          "sha256": "8b68c71709827f5e8281a3bb2e9964526082d49028053920fa997a094bd0c0d4"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_B/MOT20-01.parquet",
+          "sha256": "f62a7bc3bbc285ec0e6ffa12ee9a71f67a58ea19f5d653444e18a74084aa95f3"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_B/MOT20-02.parquet",
+          "sha256": "c6436a75210ea30c604ef6270f75cdb246ddf9646a92e391595fd8fd8b1cd680"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_B/MOT20-03.parquet",
+          "sha256": "b7bf7da3458e241603d4464374df7720e78920d48701c0a1934653c1d4d45de4"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_B/MOT20-05.parquet",
+          "sha256": "2581cbe490cb6b1d21ecc37dfe7d20db04cce7505aa5e5ab5e9873be2042e55d"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-01.parquet",
+          "sha256": "d785d6ebca20681979d4289d6e4f6f675253566ee1d77fec96a7415ceb8cf262"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-02.parquet",
+          "sha256": "989b33eb91f66dd8eb23aa0e2a38eb9c11a4eb554645ce32b5133bcb89f3425c"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-03.parquet",
+          "sha256": "dc8f6bea7ef121453459a4800a260913504fb8d2ec5c0a08eb7daa0a31e87a2f"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-05.parquet",
+          "sha256": "0065aea19d0be6ade2975e10b971a047d54dc7333e85fd1ff00ea3ad00fc4327"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-01.parquet",
+          "sha256": "d5bc4f2ba0c1777c3bae03f47324fc6bbf6f15ebaa33ea11d2487df7cdf7f2bf"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-02.parquet",
+          "sha256": "61b519c5af9d09718e4c3841dedd125193cd1114d5ed6f88525894638012ec17"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-03.parquet",
+          "sha256": "cbc2f563e0c399497149d42b0e3f112a569d10f29f6a94801a0a263c4201b6cc"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-05.parquet",
+          "sha256": "f1261bb84abd4c5672adf0d1bf1287c689779d4a1a84e153b0ee4780b4a149b2"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_A/MOT20-01.parquet",
+          "sha256": "e45342b022fb78387d2dace6f2dff979e1849564626bc721be7b984ce0dbcd58"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_A/MOT20-02.parquet",
+          "sha256": "cbba6bc625eea8d84f742214fda3384d2d8a622bfd2ba17f983bbce44a8e1bba"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_A/MOT20-03.parquet",
+          "sha256": "8a6ad86205c2d1284a5676a94c0ebd14fb756ebe3b2cfb181fd763f57d3f0947"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_A/MOT20-05.parquet",
+          "sha256": "fa1970ea63a820f63d6278d0f339d2dee56679f2cc7e38ae17c7c944236f7450"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_B/MOT20-01.parquet",
+          "sha256": "c478945ec02718bac4fee4b85d1155588605a67e76a75c7678ecece447aa62e3"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_B/MOT20-02.parquet",
+          "sha256": "250c4a14e87d2195aeaed48ce95d190c18f4a43c5873ccad9faccdc1cb7558c5"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_B/MOT20-03.parquet",
+          "sha256": "d69bebd4c915154431ed8ec465016e24d6414b86c29740d5e1f2b1f189f50981"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_B/MOT20-05.parquet",
+          "sha256": "c82de23c06825abc06096aef6c65a08b0d33f7edbb27f6a9250d78552dd9edf5"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.2__gt": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c"
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de"
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28"
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17"
+        }
+      }
+    },
+    "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-01.parquet",
+          "sha256": "a35e1e8e4dae92e916b0aa9645b55ce0dde722f3b78474b3e1da4f05c3c22a30"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-02.parquet",
+          "sha256": "0661fe9a864f2c4c09dfc15108e3127e8f62a845644e2b2e84e57df3d8de20f2"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-03.parquet",
+          "sha256": "7e1f6c9e8c1a44ebb440f571651edf0aa3155d03bf7ed2f6944acb7b76f49686"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-05.parquet",
+          "sha256": "8b68c71709827f5e8281a3bb2e9964526082d49028053920fa997a094bd0c0d4"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__gt": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/raw/MOT20/train/MOT20-01/gt/gt.txt",
+          "sha256": "89fd0196d67a5eb6011a470dc2a49b02255403b49e8848031cdf99add8a36d9c"
+        },
+        "MOT20-02": {
+          "path": "data/raw/MOT20/train/MOT20-02/gt/gt.txt",
+          "sha256": "10abe457a67d9919a9cbfe821d3619c8e6174c2b0ed7ecf4cb68c1fd6cad58de"
+        },
+        "MOT20-03": {
+          "path": "data/raw/MOT20/train/MOT20-03/gt/gt.txt",
+          "sha256": "350fbc950c6dc00e3cc8a71358b3d0b8958906c8be57a7bf5fb9db34bff70f28"
+        },
+        "MOT20-05": {
+          "path": "data/raw/MOT20/train/MOT20-05/gt/gt.txt",
+          "sha256": "6da1ad9a528c39203c181aa93fc492d194358c50856695a7fe17656c928f5c17"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-01.parquet",
+          "sha256": "098f82e21bcfe550976293b69619063920d08639dad9ea3e35eb88070b22231f"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-02.parquet",
+          "sha256": "7776e6d5e5b67cd4f792d115b156deb171a99f499ec33999922125907355cdc4"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-03.parquet",
+          "sha256": "f3ce60f9ed4642d9b6ae36591a5442f6d7c9581269d9b70240fc6f2ce268e11b"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/botsort_A/MOT20-05.parquet",
+          "sha256": "5f169f5c6934004ec23098d5e52d382d80086d4164248af0b6bde494281ac927"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-01.parquet",
+          "sha256": "2d02cec96a5f93dd1966de44fa9cb914bb68da43b2d0351552a69d69554cfceb"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-02.parquet",
+          "sha256": "79b9001eca2b9e1d836164f38674004e350b9636d4a3a1d072b67582ad4dfb8e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-03.parquet",
+          "sha256": "d66b76073e07626a95a0d239a2115dc5a1961312e1dd3658b5600aae4b7fe033"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/bytetrack_A/MOT20-05.parquet",
+          "sha256": "b33a97c30dd56902d6374bca891168ddeca1cf3c1e94b6954045fa1ccc73285e"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A": {
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-01.parquet",
+          "sha256": "0d38c8bd81c63385eda6665e3369d30b2600acfa8c290a6bca5ae9077584d636"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-02.parquet",
+          "sha256": "5c14e9f693e00340a231730bfdce8deb6024546248250a2bd44401d264067b5e"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-03.parquet",
+          "sha256": "5975a45f46097e88f2b4152d0840e5b4f709230d8a9c0b24d52299253d3c17bf"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/gt_people/ocsort_A/MOT20-05.parquet",
+          "sha256": "c174f2152affbb8ad4defd3492aacc7a0a9013745ddf454dd50f7df721efa613"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-01.parquet",
+          "sha256": "a35e1e8e4dae92e916b0aa9645b55ce0dde722f3b78474b3e1da4f05c3c22a30"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-02.parquet",
+          "sha256": "0661fe9a864f2c4c09dfc15108e3127e8f62a845644e2b2e84e57df3d8de20f2"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-03.parquet",
+          "sha256": "7e1f6c9e8c1a44ebb440f571651edf0aa3155d03bf7ed2f6944acb7b76f49686"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_A/MOT20-05.parquet",
+          "sha256": "8b68c71709827f5e8281a3bb2e9964526082d49028053920fa997a094bd0c0d4"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_B/MOT20-01.parquet",
+          "sha256": "f62a7bc3bbc285ec0e6ffa12ee9a71f67a58ea19f5d653444e18a74084aa95f3"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_B/MOT20-02.parquet",
+          "sha256": "c6436a75210ea30c604ef6270f75cdb246ddf9646a92e391595fd8fd8b1cd680"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_B/MOT20-03.parquet",
+          "sha256": "b7bf7da3458e241603d4464374df7720e78920d48701c0a1934653c1d4d45de4"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/botsort_B/MOT20-05.parquet",
+          "sha256": "2581cbe490cb6b1d21ecc37dfe7d20db04cce7505aa5e5ab5e9873be2042e55d"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-01.parquet",
+          "sha256": "d785d6ebca20681979d4289d6e4f6f675253566ee1d77fec96a7415ceb8cf262"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-02.parquet",
+          "sha256": "989b33eb91f66dd8eb23aa0e2a38eb9c11a4eb554645ce32b5133bcb89f3425c"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-03.parquet",
+          "sha256": "dc8f6bea7ef121453459a4800a260913504fb8d2ec5c0a08eb7daa0a31e87a2f"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-05.parquet",
+          "sha256": "0065aea19d0be6ade2975e10b971a047d54dc7333e85fd1ff00ea3ad00fc4327"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-01.parquet",
+          "sha256": "d5bc4f2ba0c1777c3bae03f47324fc6bbf6f15ebaa33ea11d2487df7cdf7f2bf"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-02.parquet",
+          "sha256": "61b519c5af9d09718e4c3841dedd125193cd1114d5ed6f88525894638012ec17"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-03.parquet",
+          "sha256": "cbc2f563e0c399497149d42b0e3f112a569d10f29f6a94801a0a263c4201b6cc"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-05.parquet",
+          "sha256": "f1261bb84abd4c5672adf0d1bf1287c689779d4a1a84e153b0ee4780b4a149b2"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_A/MOT20-01.parquet",
+          "sha256": "e45342b022fb78387d2dace6f2dff979e1849564626bc721be7b984ce0dbcd58"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_A/MOT20-02.parquet",
+          "sha256": "cbba6bc625eea8d84f742214fda3384d2d8a622bfd2ba17f983bbce44a8e1bba"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_A/MOT20-03.parquet",
+          "sha256": "8a6ad86205c2d1284a5676a94c0ebd14fb756ebe3b2cfb181fd763f57d3f0947"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_A/MOT20-05.parquet",
+          "sha256": "fa1970ea63a820f63d6278d0f339d2dee56679f2cc7e38ae17c7c944236f7450"
+        }
+      }
+    },
+    "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B": {
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false,
+      "inputs": {
+        "MOT20-01": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_B/MOT20-01.parquet",
+          "sha256": "c478945ec02718bac4fee4b85d1155588605a67e76a75c7678ecece447aa62e3"
+        },
+        "MOT20-02": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_B/MOT20-02.parquet",
+          "sha256": "250c4a14e87d2195aeaed48ce95d190c18f4a43c5873ccad9faccdc1cb7558c5"
+        },
+        "MOT20-03": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_B/MOT20-03.parquet",
+          "sha256": "d69bebd4c915154431ed8ec465016e24d6414b86c29740d5e1f2b1f189f50981"
+        },
+        "MOT20-05": {
+          "path": "data/interim/tracks/yolo26m_ft1_v3_1280/ocsort_B/MOT20-05.parquet",
+          "sha256": "c82de23c06825abc06096aef6c65a08b0d33f7edbb27f6a9250d78552dd9edf5"
+        }
+      }
+    }
+  },
+  "e2_inputs": {
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt/MOT20-01.parquet": {
+      "sha256": "464cd568e152f0a35580a14b984c9191fc321f963e454b1bda6b704f2b4b3bed",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt/MOT20-01_global.parquet": {
+      "sha256": "cc0c3206d0029262e7a812f40e2ec44f304d26e6c5e58a9dd59a49631cc9740e",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt/MOT20-02.parquet": {
+      "sha256": "6290aec2ec46de0e89496f022d4f0116895a596e6dac76028d42e54e3454e2a1",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt/MOT20-02_global.parquet": {
+      "sha256": "6cafc72025aec46182f02d0d93bdf6194aba99ac6829f53d2c733a774330ea7c",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt/MOT20-03.parquet": {
+      "sha256": "784eff6d3256ac33c3a3523b8409260a9eea8d2024a9f201fee8ea15cd9eab72",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt/MOT20-03_global.parquet": {
+      "sha256": "3d42b510da7f9325f1fd268204bc16a4c9e95e218b8ec936315784b10450372d",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt/MOT20-05.parquet": {
+      "sha256": "42e441d2814e8681433b138dc409ceaebe08d99fd8df969b16cae6c84542d406",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt/MOT20-05_global.parquet": {
+      "sha256": "f6e7caa8b80b06994c9845c935289d480f80ea92ac348390657db76ec0f95086",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-01.parquet": {
+      "sha256": "d662214bbf2a3784341da57f7ff5667827a67eb20d713c1793a939832e32658e",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-01_global.parquet": {
+      "sha256": "1d12561d0912dbc600c0372f35d9d64f9c6d57ff9749b20e2a875050c422ff3e",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-02.parquet": {
+      "sha256": "8cec258ec40c3912c2b577cb4485cdd210f4b5edd6ec573c5c26cd8d66530902",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-02_global.parquet": {
+      "sha256": "e2e089152f5ede54029ec86c9b65a907d64daa081a78207979dafc6a928762e2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-03.parquet": {
+      "sha256": "82e6c83a0dd630adbb92b0b071cc835046499dc2e081cfb57ab7778565a90c22",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-03_global.parquet": {
+      "sha256": "7cdfc327bb878071424f8a5a778e3c376c789404881b08552e7efd1f91087e6e",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-05.parquet": {
+      "sha256": "880cb66cf9f9f85e9b4b42a6e29e61bf97b72172b28af8d69246079fbc87fc5f",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-05_global.parquet": {
+      "sha256": "ea5575c7ba154e9cdadeea5805a0545486eec2edc1c8d6ca91ea81afde3a7bd8",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-01.parquet": {
+      "sha256": "dfc29fa45d3775daa97dd45af462f4462878245062b9e8c9b64c8490735ddffb",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-01_global.parquet": {
+      "sha256": "5694bc2fc7a9d63b997d52947dd6631938e7d2bc98b16800b4a30a8259714527",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-02.parquet": {
+      "sha256": "012ca9c21d59e40a0a42335f126bb1c7c4fcb2f005f2a08e6e0a08647c9a4e32",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-02_global.parquet": {
+      "sha256": "56bfeecac7bc593f39685dd556a0eb983affb2d58476a8ca8f4f0f91701bda42",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-03.parquet": {
+      "sha256": "7b69a060d480861f7c52d49df343d31869f007f4529c551f2fe65de3a338af58",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-03_global.parquet": {
+      "sha256": "1aaf35d14547122b94bd3757e1600c70715f546f5e326570c00dadae031988a8",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-05.parquet": {
+      "sha256": "2c3b35b4b1c08ab8e69245accf892f9693ca4448f959c9077c7cb8ee0e2857f5",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-05_global.parquet": {
+      "sha256": "56a1b594e68e9e0e23e3aca9c3138fc0ffd5a382dff2dea98402b482404001cc",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-01.parquet": {
+      "sha256": "25a896d3b3f520b3a7edea2b12cb567593aa2ff176ad600f694070bf31c5cc84",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-01_global.parquet": {
+      "sha256": "4e2370e175be047318dec4a514b462fa61bea57ac550f1e39f5e773704b3a68e",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-02.parquet": {
+      "sha256": "89e6bdfc0060ff3408af1171965f44c2dbe6c5737bb55d4597d8714a3b57bdf0",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-02_global.parquet": {
+      "sha256": "a0979555bd4898014d6035d5fda6999887da75b58f6ff7bccf39af5ceddf2f42",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-03.parquet": {
+      "sha256": "2681f29c43ed4d0ae6108197b0732a09a4cd7cc72d0f687bc2fcdd4a628bf1b6",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-03_global.parquet": {
+      "sha256": "4de702ed49f8732502b5454a36ddca02f37817a3ecf4fd5b0bd5845bbbefebb4",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-05.parquet": {
+      "sha256": "20346946154f93ec5d839a5dfba7d8f4b20ce8238fae4a7113999f2694544fb5",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-05_global.parquet": {
+      "sha256": "23b4d3c38aab2aa1dbbdcc08a80aa55b9055401a9bab65df9d1d216a2ec3fee6",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-01.parquet": {
+      "sha256": "47ae0169cc7115059c17411d2766eb3f46433b8825ed3433f89885a55a5ab821",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-01_global.parquet": {
+      "sha256": "3f50c6d25800dee48636f39037e4ba5402ec10f505701fd15aa52b60cf85bd6d",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-02.parquet": {
+      "sha256": "a90cc3deb154bbb9af4664488c09451859e7eb86821d528a0fbe5b3f57307202",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-02_global.parquet": {
+      "sha256": "90883b0b23760724e15f28a0bd1af8d6a34946ef42c2bb02d73ac74251d5f209",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-03.parquet": {
+      "sha256": "360729c58a96421de66bec724c244da60ac24e572386c0652a32c95edf176ca8",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-03_global.parquet": {
+      "sha256": "c792f2f6eff72a0bbc6a64e38f13a9bb056f681cdb437fc36e67d6dcdf866e07",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-05.parquet": {
+      "sha256": "670dd253023807756f838c95d03c122da4de5911f48954e5fdf46b773f824a0a",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-05_global.parquet": {
+      "sha256": "fe106e0efb3b892e3f82bca319374093ea078c0b9e57077b3ad32e47242ca2b9",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-01.parquet": {
+      "sha256": "1dba16b7df479891fbb6ce02ac6c27d12962c4358866d258ab95842a5f62c4ed",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-01_global.parquet": {
+      "sha256": "c344ffd7064e90a12948335d53537243eac19fd61b46ce30df05d1f9225ff81a",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-02.parquet": {
+      "sha256": "9d53d1bd5d9b2ecc1365d9dfa5030a2d30104b0a8396b7188749c31618effe81",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-02_global.parquet": {
+      "sha256": "f27c6684ea18286b75151cc8cf093b62f8b27a3b6d742c0295ad9ae84adc5de8",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-03.parquet": {
+      "sha256": "e0b4fec899b59e6863ca36b2bc60b8c5e8ab7f87ae9531c9a77da59825a2790a",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-03_global.parquet": {
+      "sha256": "c4323365c9a3876c762b4098c8223b63de103134fe41382d19ffc8fc55867cee",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-05.parquet": {
+      "sha256": "5bb3170be113b0fb6ecaf119814a892f58deb7d61f5be3099fa4a556e4dff8c2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-05_global.parquet": {
+      "sha256": "89f8204a7c42f9b76d345fd33042ba3fdff0d5fc4ab2fde13032b38914aa74f3",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-01.parquet": {
+      "sha256": "b6b6c4e0af3770efcab076a815c417476fa40639e74c2978c2bf735308d02a3b",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-01_global.parquet": {
+      "sha256": "d5a02a6b3caf7e00ebcc79c492fde9b7d7852426f72f4407a426fabe84ad23c2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-02.parquet": {
+      "sha256": "f13b1678afa4bd6251deb1077de55285818556c8c086a7ff42971310fb808a09",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-02_global.parquet": {
+      "sha256": "464e699598ee68097b251719abae0494d7db2f9a56cd03feed3a025677aa8ea6",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-03.parquet": {
+      "sha256": "669407b1e1b2158f677252c5da3e8ea67d929bc5cf2281ba6765ccf0654da6f0",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-03_global.parquet": {
+      "sha256": "fb59baddbe1855556fe293f331e0e71a5a74a2bccb3753a469a12bf25bf635be",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-05.parquet": {
+      "sha256": "0d4a41b840026dd925b87fdeb39d0237c9ed17c0051c08bc6ce90bf1ce265d27",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-05_global.parquet": {
+      "sha256": "6e76327935a80eb9c21f592dc255c3dce780567936d5eb496385fb8d336eda4b",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt/MOT20-01.parquet": {
+      "sha256": "585d405f587682ff6b4be8518660234626b4f6a234ca14d25664bb2a8897998d",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt/MOT20-01_global.parquet": {
+      "sha256": "9a89202636c319ac17357b753e27522af8c61a4ba26f40aee22e020e31151470",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt/MOT20-02.parquet": {
+      "sha256": "022037ad97b734279a3cbdd51eb9de9fe1c6b87e4d977e25a84cd85aa045030a",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt/MOT20-02_global.parquet": {
+      "sha256": "c33be24fa3680fd7a76930eca709a1bb1bf6b339fa1b1faad68d9af24a0ebc6a",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt/MOT20-03.parquet": {
+      "sha256": "549ce91aef6376f90cb3c211733b5fba1fe24f84dbcc57081055ef4a75d60d8d",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt/MOT20-03_global.parquet": {
+      "sha256": "38b8bd87e63c387a5398cb868a426f8a1a1f3398807594754d1f797680c7e64c",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt/MOT20-05.parquet": {
+      "sha256": "b5ab42b39cf0430cbf3688585bc2391fad103f6328aa456e363938d5b925decf",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt/MOT20-05_global.parquet": {
+      "sha256": "970fa255bff98f5b4e3b434c41b355387a0f4474cd3c0c1b7ff98b7f25a95ce3",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-01.parquet": {
+      "sha256": "c59481bf691d4149d65b9e93d2101beb4d0ba889e72199ec6cd3c603359fe183",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-01_global.parquet": {
+      "sha256": "569d9d17119a35590aea43e196bcd03b4fe028e65361468557e1a1f96768ffc1",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-02.parquet": {
+      "sha256": "4d160dd3fb2bb3e3658d719f933ba8fb2d51aeadd3c9e71d6e268724d835aaad",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-02_global.parquet": {
+      "sha256": "1a2236c36d612c43170bd41d6844e80d12f07206b2572ea9590185e97a8f4071",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-03.parquet": {
+      "sha256": "63c66115c82a8f3e421439fd661d33763f875e65f82718bf96026791116863d9",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-03_global.parquet": {
+      "sha256": "34f739adb75c297d3355d7a8e7671cc0091a6b742b37d6b227d391976b228937",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-05.parquet": {
+      "sha256": "f91334f364726bb663b07dd95aa2006d633d8fc60b25ed34a92cc73d5c3df398",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_A/MOT20-05_global.parquet": {
+      "sha256": "83da045328111b4361ead08c48fbd630b668b5c5920c6b2bc7c7b13b503b8c46",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-01.parquet": {
+      "sha256": "47cc58362ee27f71f344fd6855a1691b87618fa7e5617316c67608be59e0b3ec",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-01_global.parquet": {
+      "sha256": "3143a3d8d8af92262e5465c464274fcefcee83101c8d28ae94215ab295a4ddc9",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-02.parquet": {
+      "sha256": "db1d16964b9e8eec6af252930b37907f0a49edd391de9e86a5ed4886bb4f6eb9",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-02_global.parquet": {
+      "sha256": "ab2ceb20e623a4b95b1809717d1d4ed6bc18c90e62521a60584cda78b32036b3",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-03.parquet": {
+      "sha256": "d940fe618da1cd8a7b82e7be24495e81bcf3c08a561a8b17f319cd6e3520b087",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-03_global.parquet": {
+      "sha256": "814dc48dd5320dded9254b99a28e396e27bb7dc23bf56cc7eda56f0bd1afa878",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-05.parquet": {
+      "sha256": "d63ce6abdc6c04ae4c00705285abd3a82db65a742adfe4cbbff4b38f422b3900",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_A/MOT20-05_global.parquet": {
+      "sha256": "e822aa5bda614da26954249b25debbbc853833496d179b74bedbcb913278822c",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-01.parquet": {
+      "sha256": "cad310261cfa90c71e8d54384c5e0e2a9eb060a4efc9a6cabb43869c3bf65814",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-01_global.parquet": {
+      "sha256": "41e8facf91831f5fbceda92e504db00f8ecd7f03f23498ccfc757736c5c96a40",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-02.parquet": {
+      "sha256": "10c3ace1f87bb1f413954a04c31b090d2c2096893a9fdcc19c9631d29bc12dea",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-02_global.parquet": {
+      "sha256": "00b3e18c532b220fe0e3da11b1cb1f14383797a619cea35af38141c59eaf31f3",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-03.parquet": {
+      "sha256": "8df203ef375b5d0afb73066fce53b878dd2fe6f70bb94bba884c2082006833a5",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-03_global.parquet": {
+      "sha256": "f138735345292b9ca21d42c2aa56791c2ff31b8c360d4ec213f4be8d47043858",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-05.parquet": {
+      "sha256": "b2907c04f1591393f507414a2c9ff5ca4df6c1ffe75d635de9aa9056d43dd540",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_A/MOT20-05_global.parquet": {
+      "sha256": "9345d4a3f8450208771cae99bdb4afba4b56476c9d60347e609b0cced6c584bf",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-01.parquet": {
+      "sha256": "df130b87396aa3bc78d29758bd195cc8bc174e4a7676e36ef47edfe5762183ae",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-01_global.parquet": {
+      "sha256": "094f9c1d4bb38560d36b29e75cab437045d8690ed8fba238189f828a3d6fdfbf",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-02.parquet": {
+      "sha256": "f8abdce4bfa7e25d129adb7f2a08f4f2a6cf0d278aba398145e255c2e172651f",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-02_global.parquet": {
+      "sha256": "e560e835ff8624129c21209e21cac9aa299f1c862b4f1b932f467f936b93f3f8",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-03.parquet": {
+      "sha256": "3ef15361585eceaa31fd18f8326718c51774401df1e63a83ad63d944d16a6c52",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-03_global.parquet": {
+      "sha256": "eda627dd3a6e9474a49f054a200d9f88be43189429bf972ca4014ca044f61b65",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-05.parquet": {
+      "sha256": "94bc1edc31cee0f330ba5d59214a4117764f021790e1e05136db6cb1070839b6",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/bytetrack_B/MOT20-05_global.parquet": {
+      "sha256": "2e3938ebf4bb8dc18df40f39df6b63670c7cd18abc8ef209d71decc47a251c9f",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_bytetrack_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-01.parquet": {
+      "sha256": "a6317e6e2f185e3b44f17d692843fedc8631b0f0afb9e86b5ed5e4f726a1fa97",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-01_global.parquet": {
+      "sha256": "bdcc0746f3b0ab8d7eb2dc8d59837bdfd5d6abece6f37d50cdd8e65aa5c5332c",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-02.parquet": {
+      "sha256": "4ea39aa2a6840e271312cc70fc54e0058621e800fb5787e5ec5536beb5b36a8d",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-02_global.parquet": {
+      "sha256": "1fee718dc4ebb2d8da39fffbceeca0b35d39b8748f1156909d3638ae6d95c7f0",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-03.parquet": {
+      "sha256": "6eeaf1a4cbe4039df5ab7604f8dbc9e9e486f5e5ee2f550bf3abe1da8342d4ab",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-03_global.parquet": {
+      "sha256": "179b06f200dd9468c1ccaf66fe5f6445f2f48516fae26c07537e8555823acc6c",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-05.parquet": {
+      "sha256": "8080cf2f59cd5716d5cfe20a6de3210a0e5969e486116f5ecfe0c8780780ebdb",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/ocsort_B/MOT20-05_global.parquet": {
+      "sha256": "de30025dfc7e91d1ac3c20990751b194727dd366798cbf7ab2dca6d76c2a9baa",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_ocsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-01.parquet": {
+      "sha256": "751e9e9e7dfb4c07189d86144120232720e5ce813996320b8106783509df7528",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-01_global.parquet": {
+      "sha256": "3731810d370d8b75c4595fabd45e8721353a8524cf2ea076828e272ba1ae0717",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-02.parquet": {
+      "sha256": "eafa9bb18e74ad26dd7ad3a5a74f970638221ef6c6a573524a7975919de8b40c",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-02_global.parquet": {
+      "sha256": "93a036cf349515d7e9504a658cbb6dc493039ae9eccd2357a82c0115469ba07d",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-03.parquet": {
+      "sha256": "f671dcfdfde8aff00418fbf6670e6ec7891cf9f68b359b36df98536ed1193205",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-03_global.parquet": {
+      "sha256": "a4f6f109715dc0d407f2a24d5fdc6162e65d1261e91bb89ea1e59dd3a05f5375",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-05.parquet": {
+      "sha256": "d656398ce13f16ed97c0bb9f691637b2646b78724962bf17102df383d1959e45",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/yolo26m_ft1_v3_1280/botsort_B/MOT20-05_global.parquet": {
+      "sha256": "b859b4865a2825bbc0c585528476702c3bcad066173324019aeb0c4978885175",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__yolo26m_ft1_v3_1280_botsort_B",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/gt/MOT20-01.parquet": {
+      "sha256": "180ae5a916e69df21a60301bbbabaa3a199e0a410f2e30ccb6886c3eb4d452c4",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/gt/MOT20-01_global.parquet": {
+      "sha256": "a212382c2bd89b1ff47aa15536a5d9ccc149d7a98cdda4237500d34c8375f246",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/gt/MOT20-02.parquet": {
+      "sha256": "ce3c0ccfa4893c9855e6bd33ab6810c418c7d0af9333682fedbbc79004ed8824",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/gt/MOT20-02_global.parquet": {
+      "sha256": "3eb595cc0b8f400fb5ee733a85e59e76569d75c3f825eb8f2767bad7397f1dcf",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/gt/MOT20-03.parquet": {
+      "sha256": "a83e9b9324db499c9080bd92c3f2c5e6714adf773202f99da332470ce3447cdc",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/gt/MOT20-03_global.parquet": {
+      "sha256": "694f72ae7eed6fdf17a6e84596f4c85109efe5965fb291a1ae9b4f15fdc64fed",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/gt/MOT20-05.parquet": {
+      "sha256": "5755cd4ef574ff574fbd5708fea605ae3b6c09bb0e6d7ea09ad2879d960434dc",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/gt/MOT20-05_global.parquet": {
+      "sha256": "c1fd0b6260014fa21291d614ead482bb6f60d0c55b541b339ec5c28992609995",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/yolo26m_ft1_v3_1280/botsort_A/MOT20-01.parquet": {
+      "sha256": "58811cffce228984054d5188d4404d6f9145788830ab6de6b505d2ac19088d62",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/yolo26m_ft1_v3_1280/botsort_A/MOT20-01_global.parquet": {
+      "sha256": "9bc5caec286e9ac26a8aabee14e7a24e680556ebea33129b6834c84474d7d392",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/yolo26m_ft1_v3_1280/botsort_A/MOT20-02.parquet": {
+      "sha256": "1832b1dd8529ee8a20db48091893f4cc1268102f12f4d764c1684b527ac5181e",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/yolo26m_ft1_v3_1280/botsort_A/MOT20-02_global.parquet": {
+      "sha256": "663b7fba45210f5db122b6a0d6f5689d372b14fc7d3fee4aa604f451a17d34c0",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/yolo26m_ft1_v3_1280/botsort_A/MOT20-03.parquet": {
+      "sha256": "8bbd932a83be6c6d38e239ef1c6ce27ab907081ad73fd55f801ec6bfbedb2ca2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/yolo26m_ft1_v3_1280/botsort_A/MOT20-03_global.parquet": {
+      "sha256": "d33c04619c5d770f7cc7c1f59037620325c4c29c894e393431c8f763ad683384",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/yolo26m_ft1_v3_1280/botsort_A/MOT20-05.parquet": {
+      "sha256": "fe21e6fd5a416da6f212c821572a1029044717a4cc17dcec42f12d2464266686",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.05/yolo26m_ft1_v3_1280/botsort_A/MOT20-05_global.parquet": {
+      "sha256": "5b884a221c2c72854b403740a8cf6b60b55823f731629412b07966e955094cc9",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.05__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/gt/MOT20-01.parquet": {
+      "sha256": "36093c733eed18b5e964b34b39231916e716a3ecaa5ba006f5a563628eec1503",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/gt/MOT20-01_global.parquet": {
+      "sha256": "36aba7686f9c398e51a330998baf2522a4de77984f9c18bb5feebeb08506a2d8",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/gt/MOT20-02.parquet": {
+      "sha256": "cbd0dcc6362fc56da2d07e5898d78871fce8975b9e94d46f3d6b614ef56e4c2c",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/gt/MOT20-02_global.parquet": {
+      "sha256": "7f6bacdc8aa68cae0ecf9bea17fea5d9e09b723c8dcdfd0fd9c576cee7549848",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/gt/MOT20-03.parquet": {
+      "sha256": "d5d2ec339152bb55973dd8ca8d4ead9357239accf6b0ba7da3e84770676126d2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/gt/MOT20-03_global.parquet": {
+      "sha256": "7fc1653fe4526677336fe4197afe020b4e74c8a1d509bfaa44d8551d03c04924",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/gt/MOT20-05.parquet": {
+      "sha256": "dca6f1430b35ff0cc596c6b545c60b4f4277337196e5c510051ef451480e1933",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/gt/MOT20-05_global.parquet": {
+      "sha256": "55620bd363c9428cbf27be152fa14dce55a0dab27e8d1a6b470a583d678f15ec",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__gt",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/yolo26m_ft1_v3_1280/botsort_A/MOT20-01.parquet": {
+      "sha256": "c4929062af82ad0691586220895b0e4a20b6f06532df0c1325f6c07241244593",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/yolo26m_ft1_v3_1280/botsort_A/MOT20-01_global.parquet": {
+      "sha256": "6c1d36a75cd582c55618b3b96bfe80c6f980ff36a0fb269dd158bd45cdbabbd0",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/yolo26m_ft1_v3_1280/botsort_A/MOT20-02.parquet": {
+      "sha256": "de30362640389f5d74b2ec96ec836f7fe589c6f7a1774fca28106e689aca28fe",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/yolo26m_ft1_v3_1280/botsort_A/MOT20-02_global.parquet": {
+      "sha256": "9c6d6fbf64ac49110869d1ec7480b1d3731e87206299de4b0a15f33f4c9d1a69",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/yolo26m_ft1_v3_1280/botsort_A/MOT20-03.parquet": {
+      "sha256": "4d3853b9589792157b6b61632e510d2d48762d67e8c29ed4cde60de6c3991040",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/yolo26m_ft1_v3_1280/botsort_A/MOT20-03_global.parquet": {
+      "sha256": "3b67f77143e39cb6e5d6eea7d25255fd2791f9ed36923b68f85bdc630f469733",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/yolo26m_ft1_v3_1280/botsort_A/MOT20-05.parquet": {
+      "sha256": "1ad2182903c651ae30a52d6d8f5503fd1b5ac4bfb60b2d7d34766385ec974eb7",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.2/yolo26m_ft1_v3_1280/botsort_A/MOT20-05_global.parquet": {
+      "sha256": "ff699fa7a49bea7f0817acd0763c0bad0c58258ab5d33b7e45e391b0984948bd",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.2__yolo26m_ft1_v3_1280_botsort_A",
+      "commit": "ee9405961654032eed480b1460309370523ca0e2",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-01.parquet": {
+      "sha256": "9eda4c4f7a2a986fce43aa07baaf400fc95a88723154335dd31d98e247bf4959",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-01_global.parquet": {
+      "sha256": "9b39785f6336f27cecb4f46dffd4e2b46429945c8108f61ee66271574b57cdf2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-02.parquet": {
+      "sha256": "c1c2946b2885fb0ac90049daf188014163936d169d4eb10636e78573ac299717",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-02_global.parquet": {
+      "sha256": "ef343dbf5da715cfdb1f2427484ff4770ab77f9e1dc34d031f211b4c4b63bdf1",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-03.parquet": {
+      "sha256": "27e48931930c716ca3c440251a8e1a3fef0885baef46977fa069a1d9ca121194",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-03_global.parquet": {
+      "sha256": "1204fc836bcc7ab52471b9db57cdf32bfe6430df788269d26c65cc30cf0a8dc0",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-05.parquet": {
+      "sha256": "cc3e1c15b70a508af03b8f2e9154226dd35d767741a9d9e3bb238699fab7ef34",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-05_global.parquet": {
+      "sha256": "13e4b24ee34c05302684fb994b3797c20ed421bdd3b54e30dba531fad0ee13bf",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-01.parquet": {
+      "sha256": "b097653b18a7fe38fa5b2559dd7e2d98307b32a9e83a4b5137d575125e9983e3",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-01_global.parquet": {
+      "sha256": "9c28c22bc32c253e69a6a77ec5d24334def026421db6c65752757ecf4712da6b",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-02.parquet": {
+      "sha256": "608aafd8e677421cb50398e9a019f45b428945cb87c4e206076789344737c32a",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-02_global.parquet": {
+      "sha256": "1ad447c57a0d401609f0ae5a33506624ef19ae8f4655da7bfce29a7d6c84198f",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-03.parquet": {
+      "sha256": "7964a88da53065a93adc4a8c37bf3e3078686acae156fc0ef00ba722b79b9f76",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-03_global.parquet": {
+      "sha256": "82d2315f64a3c06b6101d6eae905ad09de096cbf8c739c66eea03d2a769272b2",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-05.parquet": {
+      "sha256": "039d9e481bddae1b9b84f138de95499ad7d52d33a7711a1bb5674d611731af9c",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-05_global.parquet": {
+      "sha256": "7dbd1a5456bca825a6ceabea92d2e2f9505fb4d5a0699f45a379834c745695db",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-01.parquet": {
+      "sha256": "6ae9f7fc79b8cdaf1292c2c778734ae846d3bff7e6d46e3d84f052e1037309db",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-01_global.parquet": {
+      "sha256": "af0feb2e7a491b7c291a863d3600350ca350ec60893314f8a85aa3bdb9d145ff",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-02.parquet": {
+      "sha256": "99c904527c98cd0df7a1737dbbbb268f9c98cd3f7bf70eb487be6986a2f3d880",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-02_global.parquet": {
+      "sha256": "95be1307a0c9112e24b86e47fcd48055b5916cfca2aac300e90d6bb9fbd36226",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-03.parquet": {
+      "sha256": "b31fff9771ca3d7f159b3ceab8c40c9f58b349f1992393fe3e0ed969fb2f0917",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-03_global.parquet": {
+      "sha256": "c5bd9be458a267dd9b036754c4014d7d7f5434bfda7169fe9831748f9700fcd4",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-05.parquet": {
+      "sha256": "b99bd6bf3d334932503d9cdadde80678ede4ea719ed2d1b5d9b353fa5e0440dd",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g16_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-05_global.parquet": {
+      "sha256": "aa18f5cbb5ac0c4410648b0977222e8b760c17c27b5186113b57fd1fbabef0d3",
+      "run": "20261207_crowd_g16_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-01.parquet": {
+      "sha256": "ba55305897d75a523024dd5111a49ef828671be46e105285e7d1108cd1041d60",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-01_global.parquet": {
+      "sha256": "a1be61a0cc120ed9b537e967b9cb6352496bac88f89030da3eec23e093f21d94",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-02.parquet": {
+      "sha256": "c2be2291dc91ab46178c4b01bdbc9595a50d80d2a65dbb5f9138453c5f46be05",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-02_global.parquet": {
+      "sha256": "262a9c886320d11070487298b62e600920ec5d97510975651fea83f98cf05289",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-03.parquet": {
+      "sha256": "1e51b97fe382cf53f822039b05ea2747f3d76a709dd8172e6418efd4c339456c",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-03_global.parquet": {
+      "sha256": "8e713c5e848c2abdc3c8efe0e9faeb51403b06cc837c85c02bad239e16fba491",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-05.parquet": {
+      "sha256": "1f7dd08c25df0bdb5c6e1affc4ff9a4cb222597a3319275d4754ea5958b33841",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/bytetrack_A/MOT20-05_global.parquet": {
+      "sha256": "5cee617530a3f6347a55daa28941ef263743f88b2ce534e70bedef2bcf08a019",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_bytetrack_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-01.parquet": {
+      "sha256": "daa5296002d92c3ad10857762e3cc84198c28436789927d9edd65afff7278d4f",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-01_global.parquet": {
+      "sha256": "1f6d03926adaafe736f01dd3cc946a06b6bf7c71ed999b9220b495a7fec25af6",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-02.parquet": {
+      "sha256": "43f51816bfb945e9bff9c9ba4bbaf4989614017c4054b6d009715581572b35c0",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-02_global.parquet": {
+      "sha256": "d376dfa2905edf039d9358e8b33deb32532375077e35e2378dc3018a2833f2a7",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-03.parquet": {
+      "sha256": "5c6a3a5dbd97f4045f0000e8a1b912d4e1c3b582e81ea06db2fb41e3af360df9",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-03_global.parquet": {
+      "sha256": "8b1c11141ac2cb74dfc1b0118b1dee8ad71516b41d48839873500fe024e2b866",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-05.parquet": {
+      "sha256": "f9619ab3fb6c0c151770678fb697288744147029816b8caa79bde5849fe48e05",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/ocsort_A/MOT20-05_global.parquet": {
+      "sha256": "b33829e989819a2fcb5002f66efd8e3864c3a3c1b41ce220a15c7f05ab788cfe",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_ocsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-01.parquet": {
+      "sha256": "f3e0d529238c76fb65e5fa9ae36afb02efa3f978dca9426d43377c4a74dbc81e",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-01_global.parquet": {
+      "sha256": "e5b6f831ba5717dc85321bbc88faa4f4757584fc169776eb49fac5691a619095",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-02.parquet": {
+      "sha256": "77616a92c0cdd6d3b79ff94d396d2f0c810a4f4eca53d66c26e67be5d773a46d",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-02_global.parquet": {
+      "sha256": "c00914b4235a87ecc2fb28dd9f2f45473097439576e09d3521d6ce539d3565f9",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-03.parquet": {
+      "sha256": "0875c727dd24232ee73732c085de2990aceece19ed9a53cb9294c30e49f522e4",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-03_global.parquet": {
+      "sha256": "f7dbb81dacccbb7f3da2bbcf43e1edf30e7a50edd817c30729f0e4840faea204",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-05.parquet": {
+      "sha256": "8a63bc3a01e1db48ff862b5d862dbdc75b60919fd1a5055a7eb579636c0dea47",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    },
+    "data/interim/crowd_state/g8_w1s_n10_tau0.1/gt_people/botsort_A/MOT20-05_global.parquet": {
+      "sha256": "c0d17eba8a6a78e316982f9abd5e09cc7f501c4158820e3e57072b193971e09a",
+      "run": "20261207_crowd_g8_w1s_n10_tau0.1__gt_people_botsort_A",
+      "commit": "715b17917f0f071efb8bc85e483f09cb454e9222",
+      "dirty": false
+    }
+  }
+}

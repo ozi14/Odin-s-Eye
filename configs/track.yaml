@@ -8,7 +8,9 @@ defaults:
 
 experiment:
   id: track
-detections: yolo26m_ft1_v3_1280  # folder in data/interim/detections, or "gt" (scored GT boxes)
+detections: yolo26m_ft1_v3_1280  # folder in data/interim/detections, "gt" (scored GT boxes,
+                                 # acceptance test) or "gt_people" (GT class 1 + 7: perfect detector, E2)
+gt_people_classes: [1, 7]        # ADR-005 crowd-state population
 profile: A                       # A = `shared` below for every tracker; B = tracker.published
 out_dir: data/interim/tracks     # <out_dir>/<detections>/<tracker>_<profile>/<seq>.parquet
 overwrite: false

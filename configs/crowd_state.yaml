@@ -1,0 +1,23 @@
+# Step 6: crowd state (M2) from predicted tracks or from GT (ADR-006).
+#   python scripts/40_crowd_state.py source=gt
+#   python scripts/40_crowd_state.py tracks=yolo26m_ft1_v3_1280/botsort_A
+#   python scripts/40_crowd_state.py source=gt crowd_state.grid=8          # G = 8 sensitivity
+defaults:
+  - config
+  - _self_
+
+experiment:
+  id: crowd
+source: tracks                          # "tracks" (a tracks-1.0 folder) or "gt"
+tracks: yolo26m_ft1_v3_1280/botsort_A   # folder under data/interim/tracks (source=tracks)
+gt_classes: [1, 7]                      # ADR-005: pedestrians + static persons, any `consider`
+
+crowd_state:                            # every encoder knob (ADR-006); no hidden defaults
+  grid: 16                              # G x G cells (Design §7.2)
+  window_s: 1.0                         # window length = round_half_up(window_s * fps) frames (MOT20: 25)
+  min_velocity_frames: 10               # a track needs >= 10 frames in a window for a velocity
+  stationary_heights_per_s: 0.1         # moving if speed >= 0.1 body heights per second
+
+out_dir: data/interim/crowd_state       # <out_dir>/<tag>/<gt | tracks folder>/<seq>[_global].parquet
+overwrite: false
+allow_dirty: false                      # runs need a clean commit so git.json identifies the code
