@@ -145,6 +145,7 @@ def flow_table(pairs: pd.DataFrame, edges: list[float], tau: float) -> pd.DataFr
     p["angle"] = _angle_deg(p["f2_vx_pred"], p["f3_vy_pred"], p["f2_vx_gt"], p["f3_vy_gt"])
     with np.errstate(invalid="ignore", divide="ignore"):
         p["speed_err"] = np.abs(pred_speed - gt_speed) / p["h_median_gt"]
+        p["gt_speed_h"] = gt_speed / p["h_median_gt"]
 
     def agg(g: pd.DataFrame) -> pd.Series:
         moving, covered = int(g["gt_moving"].sum()), g[g["covered"]]
@@ -156,6 +157,7 @@ def flow_table(pairs: pd.DataFrame, edges: list[float], tau: float) -> pd.DataFr
                 "angle_err_mean": covered["angle"].mean(),
                 "speed_err_median": covered["speed_err"].median(),
                 "speed_err_mean": covered["speed_err"].mean(),
+                "gt_speed_median": g.loc[g["gt_moving"], "gt_speed_h"].median(),  # body heights / s
             }
         )
 

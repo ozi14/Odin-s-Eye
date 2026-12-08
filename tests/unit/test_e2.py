@@ -148,9 +148,9 @@ def test_flow_angle_and_speed_errors_have_known_answers():
     row = flow[flow.gt_moving_cells > 0]
     assert row.gt_moving_cells.sum() == 3 and (row.coverage == 1).all()
     assert row.angle_err_median.to_numpy() == pytest.approx(90.0)
-    assert row.speed_err_median.to_numpy() == pytest.approx(
-        (40 - 20) / 8
-    )  # body heights per second
+    # errors in body heights per second (h = 8 px)
+    assert row.speed_err_median.to_numpy() == pytest.approx((40 - 20) / 8)
+    assert row.gt_speed_median.to_numpy() == pytest.approx(20 / 8)
 
 
 def test_a_missed_moving_cell_lowers_coverage():
