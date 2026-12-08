@@ -144,25 +144,36 @@ boxes (ByteTrack 1,259,475, OC-SORT 1,255,931, BoT-SORT 1,259,626).
 At G = 8 (BoT-SORT A, bins [2, 4) and [4, 8)), MAE / GT mean of the other features drops from
 0.36–0.90 with real detections to 0.01–0.04 with GT boxes (speed std 0.02 / 0.01, divergence 0.04 /
 0.04, curl 0.03 / 0.03, entropy 0.03 / 0.02, counter-flow 0.04 / 0.04, stationary 0.01 / 0.01).
-OC-SORT's zero angle error is expected: for a matched track it writes the observed box (here the GT
-box), while ByteTrack and BoT-SORT write the Kalman-filtered box.
+OC-SORT's zero median angle error (97 % of cells exactly 0; mean 0.08–0.18°) is expected: for a
+matched track it writes the observed box (here the GT box), while ByteTrack and BoT-SORT write the
+Kalman-filtered box.
+
+**Confounds.** The check tests the trackers in an easier regime than real use: every box has score
+1.0 (above the 0.6 thresholds), so the low-score second association pass and the birth threshold never
+act; there are no false positives and no box noise. The GT boxes also include people no detector
+could see (8.4 % of boxes have visibility < 0.1; the class-7 boxes are not scored by MOTChallenge), so
+the gap between the two settings includes a floor that no real detector can reach.
 
 ## Findings
 
-0. **Almost all of the crowd-state error comes from detection, not from the tracker implementation.**
-   With GT boxes as detections, the same tracker code gives a 0.15–0.45 % count error, flow coverage
-   ≥ 0.97 (≥ 0.999 from one person per cell up), sub-degree angle errors and births / deaths within
-   4 % of GT over all cells (border deaths up to 7 % for ByteTrack). With
-   the real detections the same code gives 21–33 % count error. The tracker adds little error on its
-   own; the fragmentation seen with real detections (finding 4) appears only when detections are
-   missing, i.e. the trackers cannot bridge the detection gaps in dense crowds.
+0. **With perfect detections the trackers add almost no error; the large error appears only with real
+   detections.** With GT boxes as detections, the same tracker code gives a 0.15–0.45 % count error,
+   flow coverage ≥ 0.97 (≥ 0.998 from one person per cell up), sub-degree median and mean angle
+   errors, and births / deaths within 5 % of GT over all cells (0.96–1.04 ×; border deaths up to 7 %
+   for ByteTrack). With the real detections the same code gives 21–33 % count error. This does not
+   split the real-detection error into a detector and a tracker share: the two interact, and with the
+   same real detections tracker choice alone moves the count error from 21.4 % (BoT-SORT A) to 32.8 %
+   (OC-SORT A). The fragmentation of finding 4 needs imperfect detections; this check cannot say
+   whether better gap handling would remove it (lost tracks are not output, so even a bridged gap
+   loses count).
 
 1. **Counts are biased low, and the bias grows with density.** The cell-count error is almost all
    bias in the occupied bins (MAE 0.90 vs bias −0.85 in [2, 4)), and every window of every tracker
    undercounts: by 21.4 % of the people per frame for BoT-SORT A over all windows, 15.8 % in MOT20-03 up
-   to 26.6 % in MOT20-05. The perfect-detector check (finding 0) puts nearly all of it on the
-   detections (missed people and the gaps they leave in tracks), consistent with the Step 3 recall and
-   the FN growth with local density in Step 4. A systematic bias could in principle
+   to 26.6 % in MOT20-05. The perfect-detector check (finding 0) shows the trackers alone cause almost
+   none of it when detections are perfect; with real detections the bias comes from missed people, the
+   track gaps they cause and tracker choice (up to 11 percentage points), consistent with the Step 3
+   recall and the FN growth with local density in Step 4. A systematic bias could in principle
    be corrected with a density-dependent factor, but fitting one would need data outside these four
    sequences; it was not done.
 2. **Flow direction is measured well where the tracker sees people** (BoT-SORT A). Median angle errors
@@ -184,8 +195,8 @@ box), while ByteTrack and BoT-SORT write the Kalman-filtered box.
 4. **Predicted births and deaths measure track fragmentation, not people entering or leaving.**
    At G = 16, births at the image border match GT (0.94–1.04 ×), but interior births are 4.5–5.4 × GT
    and interior deaths 3.7–4.3 ×, which points to tracks breaking inside the crowd and restarting; with
-   GT boxes as detections the interior ratios fall to 0.97–0.98 ×, so the breaks follow missed
-   detections. Fewer
+   GT boxes as detections the interior ratios fall to 0.97–0.98 ×, so the breaks need imperfect
+   detections (misses, but also box noise and low scores). Fewer
    deaths at the border (0.56–0.70 ×) fit the same reading (a track ending before the person leaves),
    but E2 does not test it per track. Profile B (stricter track start)
    lowers the interior ratios for BoT-SORT and ByteTrack (5.3 → 4.5 births). Using f10 / f11 as entry /
@@ -211,7 +222,8 @@ box), while ByteTrack and BoT-SORT write the Kalman-filtered box.
 - Pixel units without a homography: densities, speeds (px/s) and divergence cannot be compared across
   sequences or with metric crowd-safety thresholds.
 - Predicted tracks are not interpolated across gaps (ADR-006), so the count error includes track gaps
-  as well as missed detections (the perfect-detector check bounds the tracker's own share at < 0.5 %); 5.9–7.7 % of predicted track-windows for BoT-SORT and ByteTrack
+  as well as missed detections (with perfect detections the trackers add < 0.5 % count error; this
+  does not bound their share under real detections); 5.9–7.7 % of predicted track-windows for BoT-SORT and ByteTrack
   (10.4–16.8 % for OC-SORT) are too short for a velocity, against 2.2–2.8 % for GT (G = 16,
   `crowd_state_summary.csv`).
 - Bottom-row flow is biased toward zero vertical motion because MOT20 boxes are cut at the image edge
