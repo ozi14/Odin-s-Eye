@@ -4,6 +4,7 @@ Usage
     python scripts/20_track.py tracker=bytetrack                 # profile A (shared settings)
     python scripts/20_track.py tracker=ocsort profile=B          # authors' static MOT20 values
     python scripts/20_track.py tracker=botsort detections=gt     # acceptance test on GT boxes
+    python scripts/20_track.py tracker=botsort detections=gt_people   # perfect detector for E2
 
 Outputs
     data/interim/tracks/<detections>/<tracker>_<profile>/<seq>.parquet
@@ -47,6 +48,11 @@ def load_detections(cfg: DictConfig, seq: str) -> tuple[pd.DataFrame, dict]:
     if cfg.detections == "gt":  # acceptance test: scored GT boxes, score 1.0, IDs removed
         path = seq_dir / "gt" / "gt.txt"
         dets = detections_from_tracks(scored_gt(read_mot_gt(seq_dir, anchor=cfg.data.anchor)))
+    elif cfg.detections == "gt_people":  # perfect detector for E2: every GT person (ADR-005)
+        path = seq_dir / "gt" / "gt.txt"
+        gt = read_mot_gt(seq_dir, anchor=cfg.data.anchor)
+        people = gt[gt["mot_class"].isin(list(cfg.gt_people_classes))][TRACKS_SCHEMA.names]
+        dets = detections_from_tracks(people.reset_index(drop=True))
     else:
         path = PROJECT_ROOT / "data/interim/detections" / cfg.detections / f"{seq}.parquet"
         dets = read_table(path, DETECTIONS_SCHEMA)

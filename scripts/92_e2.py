@@ -76,9 +76,10 @@ def _load(folder: Path, seqs, producers, record) -> tuple[pd.DataFrame, pd.DataF
     return pd.concat(cells, ignore_index=True), pd.concat(globs, ignore_index=True), meta
 
 
-def _tag_rows(df: pd.DataFrame, tag: str, tracker: str) -> pd.DataFrame:
+def _tag_rows(df: pd.DataFrame, tag: str, detections: str, tracker: str) -> pd.DataFrame:
     df = df.reset_index(drop=isinstance(df.index, pd.RangeIndex))
     df.insert(0, "tracker", tracker)
+    df.insert(0, "detections", detections)
     df.insert(0, "tag", tag)
     return df
 
@@ -130,8 +131,9 @@ def main(cfg: DictConfig) -> None:
         gt_cells, gt_glob, gt_meta = _load(crowd_dir / spec.tag / "gt", seqs, producers, inputs)
         main_meta = main_meta or gt_meta
         edges = list(spec.cell_edges)
+        detections = spec.get("detections", cfg.detections)
         for tracker in spec.trackers:
-            folder = crowd_dir / spec.tag / cfg.detections / tracker
+            folder = crowd_dir / spec.tag / detections / tracker
             cells, glob, meta = _load(folder, seqs, producers, inputs)
             if meta["config_hash"] != gt_meta["config_hash"]:
                 raise SystemExit(f"{folder}: config differs from the GT crowd state")
@@ -144,8 +146,8 @@ def main(cfg: DictConfig) -> None:
                 ("features", feature_table(pairs, edges)),
                 ("births_deaths", births_deaths_table(gt_cells, cells)),
             ):
-                tables[key].append(_tag_rows(table, spec.tag, tracker))
-            print(f"{spec.tag} {tracker}: {len(pairs):,} cell pairs")
+                tables[key].append(_tag_rows(table, spec.tag, detections, tracker))
+            print(f"{spec.tag} {detections}/{tracker}: {len(pairs):,} cell pairs")
 
     run = new_run_dir(cfg.experiment.id, "mot20", cfg)
     (run / "env.json").write_text(json.dumps(runtime_info(), indent=2, default=str) + "\n")
