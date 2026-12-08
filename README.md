@@ -47,8 +47,8 @@ video ─► M1 Perception (detect + track) ─► tracks.parquet ─► M2 Crow
 | 3 | Detection | YOLO26m detections, conf 0.1, all 4 sequences ([results](docs/results/step3/README.md)) | Taha | ✅ done (recall 81–87%) |
 | 4 | Tracking | ByteTrack, OC-SORT, BoT-SORT (BoxMOT, motion only) → `tracks-1.0` (ADR-004, [results](docs/results/step4/README.md)) | Taha | ✅ done (adapter verified on GT input; ByteTrack at its published ceiling) |
 | 5 | **E1** tracker comparison | HOTA / IDF1 / IDSW tables by frame and local density ([results](docs/results/step4/README.md)) | Jinsha (scorer), Taha (runs) | ✅ done (best HOTA 55.8, BoT-SORT) |
-| 6 | M2 crowd state | `crowd_state.parquet` (16×16 grid, 12 features per cell, 1-s windows) | Taha | |
-| 7 | **E2** crowd-state accuracy | predicted vs GT crowd-state error by density | Jinsha | |
+| 6 | M2 crowd state | `crowd_state-1.0` (16×16 grid, 12 features per cell + masks, 1-s windows; ADR-006) | Taha | ✅ done (GT + 6 trackers, G = 16 and 8) |
+| 7 | **E2** crowd-state accuracy | predicted vs GT crowd-state error by density ([results](docs/results/step6-7/README.md)) | Taha (Jinsha review) | ✅ done (count −21 % per frame, flow angle 4–8° median, BoT-SORT A) |
 | 8 | Visuals + demo | heatmaps, flow overlays, demo video, failure examples | Shourya | |
 
 Milestones: code freeze **6 Dec** · results freeze **7 Dec** · presentation **10–13 Dec**.
@@ -123,7 +123,7 @@ rationale: [`docs/decisions/ADR-001-tracks-format.md`](docs/decisions/ADR-001-tr
 **`gt_tracks-1.0`**: the same columns plus `consider` (bool), `mot_class` (int16; 1 pedestrian,
 7 static person, ...) and `visibility` (float32). Stored unfiltered.
 
-**`crowd_state-1.0`**: defined in step 6 (its own ADR).
+**`crowd_state-1.0`** / **`crowd_global-1.0`**: defined in step 6, [ADR-006](docs/decisions/ADR-006-crowd-state.md).
 
 ```python
 from odins_eye.io.schemas import TRACKS_SCHEMA, GT_TRACKS_SCHEMA, read_table, write_table
