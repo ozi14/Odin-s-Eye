@@ -1,6 +1,6 @@
 # ADR-006: Crowd state (`crowd_state-1.0`, `crowd_global-1.0`) and the E2 comparison
 
-- Status: accepted · 2026-12-07 · owner: Taha
+- Status: accepted after two independent design reviews · 2026-12-07 · owner: Taha
 - Builds on: Design Report v1.2 §6.3–6.4 (E2), §7.2 (M2), §7.3 (features), §7.4 (tensor views);
   ADR-005 (bottom-center anchor; crowd-state GT = all people)
 - Code: `src/odins_eye/crowd_state/encoder.py`, `scripts/40_crowd_state.py`, `configs/crowd_state.yaml`;
@@ -24,19 +24,30 @@
 - Grid G × G, G = 16 (spec default); E2 also reports G = 8 (HERMES open item, §6.7.3).
 - Anchor point p: `anchor = body` → ((x1 + x2) / 2, y2); `anchor = head` → box center (§7.2, ADR-005).
   A sequence that mixes anchors is rejected. The **cell** uses p clipped into [0, W) × [0, H)
-  (col = clip(floor(x / W · G), 0, G − 1), same for rows, as in E1 and viz). **Velocities use the
-  unclipped p**: 1–5 % of body boxes have y2 ≥ H, and clipping would freeze their motion.
+  (col = clip(floor(x / W · G), 0, G − 1), same for rows, as in E1 and viz). Velocities use the
+  unclipped p, so a dataset whose boxes extend past the frame keeps their motion. In MOT20 this
+  changes nothing: boxes are cut at the image edge (y2 − H ≤ 2.4 px; y2 ≥ H for 3.8–6.6 % of boxes).
+  **Known bias:** a person leaving through the bottom edge keeps y2 ≈ H, so bottom-row vy is pulled
+  toward 0 and their shrinking box height lowers τ · h.
 - Image coordinates: x right, y **down**. Heading θ = atan2(vy, vx) in degrees in [0, 360):
   0° = right on screen, 90° = down on screen. Curl > 0 = clockwise on screen.
+- Window times: t_start_s = (frame_start − 1) / fps, t_end_s = frame_end / fps; the window is
+  [t_start_s, t_end_s).
 
 ## Per-track quantities in a window (a track = one track_id inside one sequence)
 - n = number of the track's frames inside the window (gaps allowed).
-- **Home cell** = the cell holding most of those frames (ties → the cell of the latest frame). The track
-  was in its home cell during the window, so a cell with flow always has f0 > 0.
+- **Home cell** = the cell holding most of those frames; among tied cells, the one the track visited
+  last (0.3–1.0 % of track-windows tie). The track was in its home cell during the window, so a cell
+  with flow always has f0 > 0 (checked: 0 violations in MOT20, GT and predicted, G = 16 and 8).
+  f0 counts frames in each cell, while n_tracks and the velocity features count each track once in
+  its home cell, so the two describe slightly different populations (12–17 % of a track-window's
+  frames lie outside its home cell).
 - **Velocity** (vx, vy) in px/s = least-squares slope of x(t), y(t) with t = frame / fps, only if
   n ≥ `min_velocity_frames` = 10. Reason: predicted anchors jitter about 0.016 h per frame, so the slope
   error is ~0.29 h/s at n = 3 and ~0.05 h/s at n = 10; with n = 3 most standing people would look
-  "moving". Tracks with n < 10 enter f0 only.
+  "moving". Tracks with n < 10 have no velocity; they still count in f0, n_tracks, births and
+  deaths. The rule removes 2.2–2.8 % of GT and 6.2–7.6 % of predicted track-windows; every run
+  records the share (`track_windows_without_velocity`).
 - h = median box height in the window. Speed s = ‖(vx, vy)‖. **Moving** if s ≥ τ · h with
   τ = `stationary_heights_per_s` = 0.1 (configurable; height scaling handles perspective). E2 reports
   f9 at τ = 0.05 / 0.1 / 0.2 and the share of GT static persons (class 7) labelled stationary as a
@@ -62,8 +73,8 @@ say which zeros are measurements.
 | f4 | speed_std | population std of their speeds (`speed_valid`) |
 | f5 | divergence | ∂vx/∂x + ∂vy/∂y of the (f2, f3) field, 1/s (`deriv_valid`); includes perspective expansion |
 | f6 | curl | ∂vy/∂x − ∂vx/∂y, 1/s (`deriv_valid`) |
-| f7 | direction_entropy | Shannon entropy in bits of the 8-bin heading histogram of moving tracks, bins centered on 0°, 45°, …, 315° (`dir_valid`) |
-| f8 | counter_flow | share of moving tracks whose heading is > 90° from the mean velocity of the moving tracks (`dir_valid`) |
+| f7 | direction_entropy | Shannon entropy in bits of the 8-bin heading histogram of moving tracks; bin = floor(((θ + 22.5) mod 360) / 45), so bins are centred on 0°, 45°, …, 315° and 22.5° belongs to bin 1 (`dir_valid`). Its maximum is log2(min(n_moving, 8)) |
+| f8 | counter_flow | share of moving tracks whose velocity has a negative dot product with the mean velocity of the moving tracks (heading > 90° away) (`dir_valid`). When that mean is near zero (balanced opposing streams) the reference direction is noisy, but f8 stays near 0.5 for any reference |
 | f9 | stationary | share of velocity tracks that are not moving (`flow_valid`) |
 | f10 | births | tracks whose first frame f_first > 1 lies in the window, in the cell of that first anchor, per second |
 | f11 | deaths | tracks whose last frame f_last < N lies in the window, in the cell of that last anchor, per second |
@@ -74,22 +85,32 @@ neighbour has flow; undefined when none has. Neighbours outside the grid have no
 (x) and H/G (y). Empty cells never act as zero velocity.
 
 Extra columns: `n_tracks` (tracks with this home cell), `n_velocity`, `n_moving`, `h_median` (median h
-of the velocity tracks, px; 0 if none).
+of the velocity tracks, px; 0 if none). The §7.4 `mask [W, 256]` is `occupied`; the other masks
+refine it per feature.
+
+At G = 16 cells are small: of the occupied cells, `dir_valid` holds for only 5.5–6.8 % (GT) and
+1.8–4.1 % (predicted), against 22–42 % at G = 8. E2 results for f7 and f8 are therefore read mainly at
+G = 8.
 
 ## Global features (8 per window), `crowd_global-1.0`
 total_count = Σ f0; count_change = (total_count_w − total_count_{w−1}) / Δt; mean_density = mean f1
-over occupied cells; max_density = max f1; max_density_change = max over cells |f1_w − f1_{w−1}| / Δt;
-vx, vy = mean velocity over all velocity tracks (track-weighted, so people near the camera weigh more;
-0 if the window has none);
-max_counter_flow = max f8 over `dir_valid` cells (0 if none). count_change and max_density_change are
-NaN in window 0 (no previous window) and E2 skips them there; mean_density is NaN with no occupied cell.
+over occupied cells; max_density = max f1; max_density_change = the largest per-cell **rise**,
+max over cells (f1_w − f1_{w−1}) / Δt (the spec's "maximum density change per second", signed so that
+it is the density rise M4 looks for; 0 when no cell rises); vx, vy = mean velocity of all velocity
+tracks, each track weighted equally (people near the camera dominate because their px/s is larger);
+max_counter_flow = max f8 over `dir_valid` cells.
+
+**NaN marks an undefined global value:** count_change and max_density_change in window 0, mean_density
+without an occupied cell, vx / vy without a velocity track, max_counter_flow without a `dir_valid` cell.
+E2 skips NaN pairs; a later consumer of the §7.4 `g [W, 8]` tensor must mask them.
 
 ## Formats
 - `crowd_state-1.0` (one parquet per sequence, dense: every window × every cell): video_id, source,
   config_hash, window_id, frame_start, frame_end, t_start_s, t_end_s, cell_id (= row · G + col), row,
   col, the 5 masks, n_tracks, n_velocity, n_moving, h_median, f0–f11 (float32, named as above).
-  `source` is `gt` or `tracks:<detections>/<tracker>_<profile>`; config_hash = first 12 hex of the
-  sha256 of the canonical crowd-state config.
+  `source` is `gt:class1+7` or `tracks:<detections>/<tracker>_<profile>`; it is the §7.2 M6
+  `model_version` (which detector, tracker and profile produced the numbers). config_hash = first 12
+  hex of the sha256 of the canonical crowd-state config.
 - `crowd_global-1.0`: video_id, source, config_hash, window_id, frame_start, frame_end, t_start_s,
   t_end_s, the 8 global features.
 - Schema metadata: format, G, window_s, L, fps, anchor type, τ, min_velocity_frames, units (`px`,
@@ -100,15 +121,23 @@ NaN in window 0 (no previous window) and E2 skips them there; mean_density is Na
 Rows are paired by (video_id, window_id, cell_id). Every table is given per sequence and pooled.
 Bins are defined on GT only, so predicted false positives in GT-empty cells fall in the "empty" bin.
 
-- **Cell bins** on GT f0: empty (0), (0, 1), [1, 2), [2, 4), [4, 8), 8+. Each table shows the number of
-  cells per bin; bins under 500 cells are marked as too small to read (at G = 16, [4, 8) holds ~480
-  cells and 8+ none).
+- **Cell bins** on GT f0 (lower bounds; the last bin is open): G = 16: empty (0), (0, 1), [1, 2),
+  [2, 4), 4+; G = 8: empty, (0, 1), [1, 2), [2, 4), [4, 8), 8+ (at G = 16 the window mean never
+  reaches 8). Every table shows the number of cells per bin, and a bin with fewer than 500 cells **in
+  that table** (per sequence or pooled) is marked as too small to read.
 - **Count:** per bin MAE, bias (pred − GT) and p50 / p90 / p95 of |error| of f0 (inputs for the
   ledger's `count_ci95` later). Per window: MAE, bias and relative error (%) of total_count, binned by
-  GT people per frame with the E1 frame edges [0, 50, 100, 150, 200] (confounded with sequence).
-- **Flow:** a GT-moving cell has GT n_moving ≥ 1 and GT ‖(f2, f3)‖ ≥ τ · GT h_median. Report
-  **coverage** = share of GT-moving cells where the prediction has flow, then, over the covered cells,
-  median and mean angle error (°) and speed error |s_pred − s_GT| / GT h_median (body heights per s).
+  GT people per frame (the E2 population, class 1 + 7) with the E1 lower bounds 0, 50, 100, 150, 200+
+  (open top bin). This deviates from the §6.3 bins (0–50, 50–200, 200–500, …), which MOT20 fills with
+  only 3 bins (52 / 175 / 129 windows); the E1 edges keep E1 and E2 comparable. A window can still fall
+  in a different bin than in E1, whose population is scored class 1 only. Both are confounded with
+  sequence.
+- **Flow:** a GT-moving cell is `flow_valid` with GT cell speed ‖(f2, f3)‖ ≥ τ · GT h_median (the
+  cell's mean flow is clearly non-zero, so its angle is defined). **Coverage** = share of GT-moving
+  cells where the prediction is `flow_valid`. Over the covered cells: median and mean angle error (°)
+  between the two (f2, f3) vectors, and speed error |‖pred (f2, f3)‖ − ‖GT (f2, f3)‖| / GT h_median
+  (body heights per s). Covered cells whose predicted flow is slow are kept: a near-zero prediction for
+  a moving GT cell is an error to measure.
 - **Other features:** f4 where both sides are `speed_valid`; f5, f6 where both are `deriv_valid`;
   f7, f8 where both are `dir_valid`; f9 where both are `flow_valid`. Report MAE per bin and the mask
   agreement (both valid / either valid).

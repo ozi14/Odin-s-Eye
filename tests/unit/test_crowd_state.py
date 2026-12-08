@@ -322,7 +322,7 @@ def test_direction_features_need_three_moving_tracks():
     c = _cell(cells, 0, 1, 1, grid=4)
     assert c.n_moving == 2 and not c.dir_valid
     assert c.f7_direction_entropy == 0 and c.f8_counter_flow == 0
-    assert glob.loc[0, "max_counter_flow"] == 0
+    assert np.isnan(glob.loc[0, "max_counter_flow"])  # no dir_valid cell: undefined, not 0
 
 
 @pytest.mark.parametrize(("angle", "expected_bin"), [(30.0, 1), (350.0, 0), (200.0, 4), (247.0, 5)])
@@ -348,3 +348,19 @@ def test_crowd_state_files_round_trip_with_their_metadata(tmp_path):
     assert np.isnan(gback.loc[0, "count_change"]) and gback.loc[1, "count_change"] == 0
     with pytest.raises(SchemaError, match="format"):
         read_crowd_state(glob_path)  # a global file is not a cell file
+
+
+def test_global_undefined_values_are_nan_and_density_change_is_the_largest_rise():
+    # Window 0: person 1 in cell 0 (velocity) and a 5-frame person in cell 4 (no velocity).
+    # Window 1: cell 0 and cell 4 empty out (-100, -20 per 10^4 px^2), cell 2 gains a person (+100).
+    rows = [(f, 1, 5, 5) for f in range(1, 26)] + [(f, 2, 25, 5) for f in range(26, 51)]
+    rows += [(f, 3, 45, 5) for f in range(1, 6)]
+    _, glob, meta = encode_sequence(_tracks(rows), _info(160, 50), CFG16, "gt")
+    assert glob.loc[1, "max_density_change"] == pytest.approx(100.0)
+    assert meta["track_windows"] == 3 and meta["track_windows_with_velocity"] == 2
+    # Window 1 holds one frame of one person: no rise anywhere (0), no velocity, no direction.
+    rows = [(f, 1, 5, 5) for f in range(1, 26)] + [(26, 2, 5, 5)]
+    _, glob, _ = encode_sequence(_tracks(rows), _info(160, 50), CFG16, "gt")
+    assert glob.loc[1, "max_density_change"] == pytest.approx(0.0)
+    assert np.isnan(glob.loc[1, "vx"]) and np.isnan(glob.loc[1, "vy"])
+    assert np.isnan(glob.loc[1, "max_counter_flow"])

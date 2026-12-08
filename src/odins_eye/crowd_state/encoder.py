@@ -331,14 +331,14 @@ def encode_sequence(
         )
     change = np.full(n_windows, np.nan)
     change[1:] = np.diff(total) / dt_window
-    density_change = np.full(n_windows, np.nan)
+    density_change = np.full(n_windows, np.nan)  # largest per-cell rise (M4 'density rise')
     if n_windows > 1:
-        density_change[1:] = np.abs(np.diff(f1, axis=0)).max(axis=1) / dt_window
+        density_change[1:] = np.diff(f1, axis=0).max(axis=1) / dt_window
     vel_count = np.bincount(vw, minlength=n_windows)
     with np.errstate(invalid="ignore", divide="ignore"):
-        g_vx = np.where(vel_count > 0, np.bincount(vw, vt["vx"], n_windows) / vel_count, 0.0)
-        g_vy = np.where(vel_count > 0, np.bincount(vw, vt["vy"], n_windows) / vel_count, 0.0)
-    max_cf = np.where(dir_valid, f8, 0.0).max(axis=1)
+        g_vx = np.where(vel_count > 0, np.bincount(vw, vt["vx"], n_windows) / vel_count, np.nan)
+        g_vy = np.where(vel_count > 0, np.bincount(vw, vt["vy"], n_windows) / vel_count, np.nan)
+    max_cf = np.where(dir_valid.any(axis=1), np.where(dir_valid, f8, 0.0).max(axis=1), np.nan)
     w_ids = np.arange(n_windows)
     glob = pd.DataFrame(
         {
@@ -369,6 +369,8 @@ def encode_sequence(
         "fps": info.frame_rate,
         "anchor": str(tracks["anchor"].iloc[0]) if len(tracks) else "body",
         "n_windows": n_windows,
+        "track_windows": len(tw),
+        "track_windows_with_velocity": len(vt),
         "dropped_frames": info.seq_length - n_windows * L,
         "births_in_dropped_frames": lost["births"],
         "deaths_in_dropped_frames": lost["deaths"],

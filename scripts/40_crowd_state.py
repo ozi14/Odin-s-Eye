@@ -109,6 +109,9 @@ def main(cfg: DictConfig) -> None:
                 "speed_of_occupied": round(float(occ.speed_valid.mean()), 4),
                 "dir_of_occupied": round(float(occ.dir_valid.mean()), 4),
                 "deriv_of_occupied": round(float(occ.deriv_valid.mean()), 4),
+                "track_windows_without_velocity": round(
+                    1 - meta["track_windows_with_velocity"] / max(meta["track_windows"], 1), 4
+                ),
                 "births": int(
                     round(float(cells.f10_births.sum()) * meta["window_frames"] / info.frame_rate)
                 ),
