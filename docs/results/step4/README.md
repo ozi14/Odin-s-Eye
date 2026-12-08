@@ -17,7 +17,7 @@ python scripts/tools/e1_compare.py docs/results/step4   # tables, provenance and
 
 | Setting | Value |
 |---|---|
-| Code | `199ca2b` (clean) for the 6 real runs and the GT-B runs; GT-A runs at `877d8ce`, same output bytes (`provenance.json`) |
+| Code | tracking at `199ca2b` (clean; the first GT-A runs at `877d8ce` gave the same output bytes); E1 at `8d455cc` (clean, bottom-center grid anchor, ADR-005); see `provenance.json` |
 | Trackers | BoxMOT 26.0.0: ByteTrack, OC-SORT, BoT-SORT (no ReID, no CMC); torch 2.14.1 (`env.json`) |
 | Profile A | shared: min_conf 0.1, high 0.6, birth 0.6, lifetime 30, min_hits 3 |
 | Profile B | each author's static MOT20 values (ByteTrack/BoT-SORT birth 0.7, OC-SORT high = birth 0.4); OC-SORT's 0.4 and ByteTrack's match 0.7 come from the authors' MOT20 test-set commands, the only MOT20 settings they publish |
@@ -64,17 +64,26 @@ before their scores were read, and committed afterwards.
 | ByteTrack | B | 54.54 | 58.23 | 51.22 | 83.34 | 72.92 | 69.18 | 2,153 | 15,812 | 289,288 | 95.31 |
 | OC-SORT | B | 54.23 | 56.57 | 52.12 | 83.94 | 69.74 | 69.43 | 2,455 | 13,584 | 327,285 | 98.66 |
 
-### HOTA by local density (grid 16x16, scored GT people per cell)
+### HOTA by local density (grid 16x16, scored GT people per cell, bottom-center anchor)
+
+A person is placed in the cell of their feet (box bottom-center, ADR-005), the same point the crowd
+state and the visualisation use.
 
 | People in cell | Cells | GT boxes | BoT-SORT A | ByteTrack A | OC-SORT A | BoT-SORT B | ByteTrack B | OC-SORT B |
 |---|---|---|---|---|---|---|---|---|
-| 1 | 456,421 | 456,421 | 65.77 | 64.32 | 61.93 | 65.23 | 64.05 | 64.69 |
-| 2–3 | 255,327 | 571,611 | 53.26 | 52.62 | 47.20 | 52.97 | 52.30 | 51.26 |
-| 4–7 | 23,661 | 104,051 | 42.93 | 42.80 | 34.39 | 42.45 | 42.10 | 40.01 |
-| 8+ | 293 | 2,531 | 34.66 | 34.82 | 27.22 | 33.88 | 34.00 | 31.61 |
+| 1 | 454,752 | 454,752 | 64.49 | 63.26 | 60.59 | 64.00 | 63.03 | 63.37 |
+| 2–3 | 262,843 | 586,999 | 53.58 | 52.79 | 47.46 | 53.27 | 52.45 | 51.51 |
+| 4–7 | 21,471 | 92,439 | 44.63 | 44.48 | 36.54 | 44.22 | 43.75 | 42.12 |
+| 8+ ⚠️ | 53 | 424 | 52.72 | 52.71 | 36.74 | 52.74 | 52.62 | 46.56 |
 
-Empty cells (bin 0) hold only false positives (HOTA 0 by definition). Full counts (FN, FP, IDSW, IDF1
-per bin): `e1_grid_density.csv`.
+⚠️ Bin 8+ holds 53 cell-frames and 424 GT boxes (0.04 %); its HOTA is not reliable and no claim rests
+on it. The bins are the E1 config's (`[0, 1, 2, 4, 8]`), fixed before the results; they were not changed
+after seeing them. Empty cells (bin 0) hold only false positives (HOTA 0 by definition). Full counts
+(FN, FP, IDSW, IDF1 per bin): `e1_grid_density.csv`.
+
+With the box-center anchor used before ADR-005, 79–97 % of GT boxes sit in a different grid row, so the
+bins contain different cells (e.g. 8+ had 293 cells / 2,531 boxes). The 1 → 2–3 → 4–7 trend was the same
+(BoT-SORT A 65.77 / 53.26 / 42.93 with center vs 64.49 / 53.58 / 44.63 with bottom-center).
 
 ### HOTA by frame density (scored GT people per frame)
 
@@ -100,16 +109,16 @@ per bin): `e1_grid_density.csv`.
    ByteTrack and BoT-SORT keep 0.1–0.6 boxes through their second pass, so A vs B changes them by only
    0.26 / 0.34 HOTA (B's higher birth threshold adds FN). OC-SORT with its own BYTE pass (`use_byte`)
    was not run.
-3. **HOTA falls steeply with local density.** For every tracker and profile, HOTA falls monotonically
-   from 1 person per cell (~62–66) to 8+ (~27–35). The share of missed GT boxes grows with it (BoT-SORT
-   A: 14 % FN at 1 person, 28 % at 2–3, 48 % at 4–7, 74 % at 8+), in line with Step 3's finding that
+3. **HOTA falls steeply with local density.** For every tracker and profile, HOTA falls from 1 person
+   per cell (~61–64) through 2–3 (~47–54) to 4–7 (~37–45). The share of missed GT boxes grows with it
+   (BoT-SORT A: 16 % FN at 1 person, 27 % at 2–3, 46 % at 4–7), in line with Step 3's finding that
    occlusion drives detection misses. This is a descriptive breakdown: the bins are not controlled for
-   sequence or person size, and bin 8+ has only 2,531 boxes (0.2 %), so its HOTA is noisy.
+   sequence or person size. Bin 8+ (424 boxes) is too small to read.
 4. **Frame density is confounded with the sequence.** 100–149 contains only MOT20-03 frames and 200+
    only MOT20-05, so the frame curve is not monotonic (100–149 above 50–99 in all 6 runs, and 200+
    above 150–199 in 5 of 6). Use the grid table for density claims (Q1).
-5. **ByteTrack and BoT-SORT are close** (1.0 HOTA in A, 0.9 in B), and in the densest cells ByteTrack
-   is marginally ahead (8+: 34.82 vs 34.66 in A), within the noise of that bin. BoT-SORT's lead is
+5. **ByteTrack and BoT-SORT are close** (1.0 HOTA in A, 0.9 in B), and the gap narrows in denser cells
+   (A: 1.23 at 1 person, 0.79 at 2–3, 0.15 at 4–7). BoT-SORT's lead is
    larger in AssA (+1.31 in A, +1.23 in B) than in DetA (+0.60, +0.53). On GT input, ByteTrack's `xyah`
    box lag lowers its AssA too (95.27 vs 99.25), so the Kalman state is a plausible part of the
    association gap; ByteTrack with `xywh` was only run as a diagnostic on GT input, not on real
