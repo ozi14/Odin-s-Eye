@@ -11,7 +11,7 @@
 | | |
 |---|---|
 | Inputs | GT `gt.txt` class 1 + 7 (1,261,469 boxes); the 6 tracking runs of Step 4 (BoT-SORT, ByteTrack, OC-SORT; profiles A, B) on `yolo26m_ft1_v3_1280` |
-| Crowd state | `scripts/40_crowd_state.py`, G = 16 (main) and G = 8 (sensitivity), 1 s windows (L = 25 frames from `seqinfo.ini`), velocity for tracks with ≥ 10 frames in a window, moving if speed ≥ 0.1 body heights / s; τ = 0.05 and 0.2 for GT and BoT-SORT A |
+| Crowd state | `scripts/40_crowd_state.py`, G = 16 (main) and G = 8 (sensitivity), 1 s windows (L = 25 frames from `seqinfo.ini`), velocity for tracks with ≥ 10 frames in a window, moving if speed ≥ 0.1 body heights / s; τ = 0.05 and 0.2 for GT and BoT-SORT A at G = 16 only |
 | Windows | 17 / 111 / 96 / 132 per sequence (356 in total); 4 / 7 / 5 / 15 trailing frames dropped |
 | E2 | `scripts/92_e2.py`; bins on GT only; every feature scored only where both sides pass its mask |
 | Code | crowd state at `ee94059` (18 runs, clean), E2 at `bbfdb11` (clean; the encoder is unchanged since `ee94059`); every E2 input matches a crowd-state output by sha256 (`provenance.json`) |
@@ -74,10 +74,10 @@ Speeds in body heights per second.
 
 At G = 8 (cells 4× larger): coverage 0.74 / 0.90 / 0.95 / 0.98 and median angle error 3.4° / 4.4° /
 5.3° / 6.6° for (0, 1) / [1, 2) / [2, 4) / [4, 8) (8+: 478 cells ⚠️). Coverage at G = 16 in the
-readable bins by tracker: BoT-SORT A and ByteTrack A 0.72–0.88, BoT-SORT B and ByteTrack B 0.71–0.87,
-OC-SORT B 0.70–0.84, OC-SORT A 0.67–0.78.
+readable bins by tracker: BoT-SORT A and ByteTrack A 0.72–0.88, BoT-SORT B 0.72–0.87, ByteTrack B
+0.71–0.87, OC-SORT B 0.70–0.84, OC-SORT A 0.67–0.78.
 
-### Other cell features (G = 8, cells where both sides pass the mask, bins ≥ 500 cells)
+### Other cell features (BoT-SORT A, G = 8, cells where both sides pass the mask, bins ≥ 500 cells)
 
 | Feature (mask) | Bins | Cells | GT mean \|value\| | MAE | MAE / GT mean | Mask agreement |
 |---|---|---|---|---|---|---|
@@ -86,13 +86,16 @@ OC-SORT B 0.70–0.84, OC-SORT A 0.67–0.78.
 | f6 curl, 1/s | [1, 2) … 8+ | 569–4,597 | 0.11–0.23 | 0.07–0.08 | 0.36–0.64 | 0.83–0.95 |
 | f7 direction entropy (≥ 3 moving), bits | [2, 4), [4, 8) | 1,592, 2,531 | 0.65, 0.87 | 0.26, 0.35 | 0.40 | 0.57, 0.75 |
 | f8 counter-flow share (≥ 3 moving) | [2, 4), [4, 8) | 1,592, 2,531 | 0.033, 0.042 | 0.019, 0.038 | 0.59, 0.90 | 0.57, 0.75 |
-| f9 stationary share (velocity) | [1, 2) … 8+ | 588–5,429 | 0.22–0.28 | 0.07–0.12 | 0.28–0.48 | 0.89–0.98 |
+| f9 stationary share (velocity) | (0, 1) | 706 | 0.02 | 0.02 | 0.95 | 0.61 |
+| f9 stationary share (velocity) | [1, 2) … 8+ | 588–5,429 | 0.22–0.28 | 0.07–0.11 | 0.28–0.48 | 0.89–0.98 |
 
-At G = 16 the same features are weaker: divergence MAE / GT mean is 0.66 / 0.92 / 1.12 for
-(0, 1) / [1, 2) / [2, 4), and f7 / f8 have ≥ 500 both-valid cells only in [2, 4) (570 cells).
+At G = 16 the same features have larger relative errors. MAE / GT mean for [1, 2) / [2, 4): divergence
+0.92 / 1.12 (0.66 in (0, 1)), curl 0.59 / 0.72, speed std 0.55 / 0.63, stationary share 0.32 / 0.40;
+f7 / f8 have ≥ 500 both-valid cells only in [2, 4) (570 cells). The bins count people per cell, so
+the same bin is a 4× lower density at G = 8 than at G = 16; the comparison is not like for like.
 Cell ranges above are the smallest and largest bin.
 
-### Births and deaths (fragmentation diagnostic)
+### Births and deaths (fragmentation diagnostic, G = 16)
 
 | pred / GT | BoT-SORT A | ByteTrack A | OC-SORT A | BoT-SORT B | ByteTrack B | OC-SORT B |
 |---|---|---|---|---|---|---|
@@ -104,7 +107,9 @@ Cell ranges above are the smallest and largest bin.
 | deaths, interior cells | 4.16 | 4.20 | 4.33 | 3.69 | 3.72 | 4.21 |
 
 BoT-SORT A counts: births 3,028 vs 1,828 GT (border 1,536 vs 1,547, interior 1,492 vs 281); deaths
-2,986 vs 1,760 GT (border 818 vs 1,239, interior 2,168 vs 521). Window 0 is left out of births.
+2,986 vs 1,760 GT (border 818 vs 1,239, interior 2,168 vs 521). Window 0 is left out of births. The
+border / interior split depends on the grid: at G = 8, border births are 1.04–1.16 × GT, border deaths
+0.91–1.05 × and interior deaths 6.2–7.4 ×.
 
 ### Stationary threshold (τ) check on GT
 
@@ -124,37 +129,44 @@ Class 7 has 102 / 444 / 896 / 3,619 track-windows, class 1 has 794 / 6,245 / 12,
 1. **Counts are biased low, and the bias grows with density.** The cell-count error is almost all
    bias in the occupied bins (MAE 0.90 vs bias −0.85 in [2, 4)), and every window of every tracker
    undercounts: by 21.4 % of the people per frame for BoT-SORT A over all windows, 15.8 % in MOT20-03 up
-   to 26.6 % in MOT20-05. This follows the detection misses of Step 3 and the FN growth with local
-   density in Step 4, now on the full E2 population (class 1 + 7). A systematic bias could in principle
+   to 26.6 % in MOT20-05. This is consistent with the detection misses of Step 3 and the FN growth with
+   local density in Step 4; E2 does not separate missed detections from track gaps (Limitations). A
+   systematic bias could in principle
    be corrected with a density-dependent factor, but fitting one would need data outside these four
    sequences; it was not done.
-2. **Flow direction is measured well where the tracker sees people.** Median angle errors are 4–8° in
-   the readable G = 16 bins and 3–7° at G = 8, and the median speed error is 9–17 % of the median GT
-   speed of those cells (0.034 of 0.37 up to 0.044 of 0.25 body heights / s). The
-   main loss is coverage: 28 % of the GT-moving cells with less than one person on average get no
-   predicted velocity, against 12–14 % in denser cells. Mean errors are about twice the medians, so a
+2. **Flow direction is measured well where the tracker sees people** (BoT-SORT A). Median angle errors
+   are 4–8° in the readable G = 16 bins and 3–7° at G = 8. The median speed error (over covered cells)
+   is 9–18 % of the median GT speed (over GT-moving cells) in the readable G = 16 bins: 0.034 of 0.37
+   up to 0.044 of 0.25 body heights / s. The main loss is coverage at G = 16: 28 % of the GT-moving
+   cells with less than one person on average get no predicted velocity, against 12–14 % in [1, 2)
+   and [2, 4). Mean angle errors are about twice the medians (1.8–2.1 ×; speed 1.5–1.6 ×), so a
    minority of cells have large errors. The angle error grows with density.
-3. **Second-order features need the coarser grid.** At G = 8, curl, speed spread, entropy and the
-   stationary share have errors of 28–64 % of their GT size, divergence 48–88 %. At G = 16 divergence
+3. **Second-order features are measurable only roughly, and only on the coarser grid.** At G = 8
+   (bins from one person per cell up), curl, speed spread, entropy and the stationary share have errors
+   of 28–64 % of their GT size, divergence 48–88 %; in the (0, 1) bin the stationary share error is as
+   large as its GT value (0.95). At G = 16 divergence
    is about as large as its own error in cells with at least one person (MAE / GT mean 0.92–1.12),
    and direction
    entropy / counter-flow are defined in too few cells to read. Counter-flow is rare in MOT20 (GT mean
    0.03–0.04 share) and its error is of the same size, so this data cannot show whether it is measured
    well.
 4. **Predicted births and deaths measure track fragmentation, not people entering or leaving.**
-   Births at the image border match GT (0.94–1.04 ×), but interior births are 4.5–5.4 × GT and interior
-   deaths 3.7–4.3 ×: tracks break inside the crowd and restart. Fewer deaths at the border (0.56–0.70 ×)
-   fit the same picture: a track often ends before the person leaves. Profile B (stricter track start)
+   At G = 16, births at the image border match GT (0.94–1.04 ×), but interior births are 4.5–5.4 × GT
+   and interior deaths 3.7–4.3 ×, which points to tracks breaking inside the crowd and restarting. Fewer
+   deaths at the border (0.56–0.70 ×) fit the same reading (a track ending before the person leaves),
+   but E2 does not test it per track. Profile B (stricter track start)
    lowers the interior ratios for BoT-SORT and ByteTrack (5.3 → 4.5 births). Using f10 / f11 as entry /
    exit counts would need track stitching or the gap filling of Design §7.2, which Phase 1 does not do.
-5. **The tracker ranking matches E1.** BoT-SORT A and ByteTrack A are indistinguishable on every E2
-   table (count bias equal to 0.01, coverage within 0.005), as in E1 (HOTA 55.78 vs 54.80). OC-SORT A is
-   clearly worse (32.8 % count error, coverage 0.67–0.78); its profile B narrows the gap (25.8 %), the
-   same direction as its E1 HOTA (50.76 → 54.23). For BoT-SORT and ByteTrack, profile B is slightly
-   worse than A on counts (+1.4 percentage points).
-6. **τ = 0.1 body heights / s separates standing from walking people reasonably.** It labels 46–91 % of
-   GT static-person track-windows stationary (MOT20-01 lowest, at 102 track-windows) and 4–23 % of
-   pedestrian ones; τ = 0.2 raises the first to 82–97 % but also labels 16–43 % of pedestrians
+5. **The coarse tracker pattern matches E1, the fine ranking does not.** As in E1, OC-SORT A is clearly
+   worst (32.8 % count error, coverage 0.67–0.78), profile B narrows its gap (25.8 %; E1 HOTA 50.76 →
+   54.23), and profile B is slightly worse than A for BoT-SORT and ByteTrack (+1.4 percentage points of
+   count error; E1 −0.3 HOTA). But E2 cannot separate BoT-SORT A from ByteTrack A (count error 21.4 vs
+   21.5 %, cell bias within 0.01, coverage within 0.005), while E1 puts BoT-SORT ahead by 1.0 HOTA; and
+   by count error ByteTrack A (21.5 %) ranks above BoT-SORT B (22.8 %), the reverse of E1 (54.80 vs
+   55.44). Interior births also do not follow E1 (OC-SORT A 5.22 × vs BoT-SORT A 5.31 ×).
+6. **τ = 0.1 body heights / s separates standing from walking people only partly.** It labels 46–91 %
+   of GT static-person track-windows stationary (46 % in MOT20-01 with 102 track-windows, 69 % in
+   MOT20-03) and 4–23 % of pedestrian ones; τ = 0.2 raises the first to 82–97 % but also labels 16–43 % of pedestrians
    stationary. MOT20 pedestrians include people standing in a queue, so class 1 is not a clean "moving"
    label. Angle errors fall with τ = 0.2 (e.g. 8.2° → 6.8° in [2, 4)) because fewer and faster cells
    count as moving; that is a selection effect, not a better measurement.
