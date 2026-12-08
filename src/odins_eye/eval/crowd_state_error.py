@@ -165,16 +165,17 @@ def flow_table(pairs: pd.DataFrame, edges: list[float], tau: float) -> pd.DataFr
 
 
 def feature_table(pairs: pd.DataFrame, edges: list[float]) -> pd.DataFrame:
-    """Per feature and bin: cells valid on both sides, mask agreement, MAE over both-valid cells."""
+    """Per feature and bin: both-valid cells, mask agreement, MAE and GT mean |value| on them."""
     p = _with_bins(pairs, edges)
     rows = []
     for feature, mask in FEATURE_MASKS.items():
         both = p[f"{mask}_gt"] & p[f"{mask}_pred"]
         either = p[f"{mask}_gt"] | p[f"{mask}_pred"]
         err = (p[f"{feature}_pred"] - p[f"{feature}_gt"]).abs()
+        gt_abs = p[f"{feature}_gt"].abs()
         d = pd.DataFrame(
             {"video_id": p["video_id"], "bin": p["bin"], "both": both, "either": either}
-        ).assign(err=err.where(both))
+        ).assign(err=err.where(both), gt_abs=gt_abs.where(both))
 
         def agg(g: pd.DataFrame) -> pd.Series:
             n_both, n_either = int(g["both"].sum()), int(g["either"].sum())
@@ -184,6 +185,7 @@ def feature_table(pairs: pd.DataFrame, edges: list[float]) -> pd.DataFrame:
                     "either_valid": n_either,
                     "mask_agreement": n_both / n_either if n_either else np.nan,
                     "MAE": g["err"].mean(),
+                    "gt_mean_abs": g["gt_abs"].mean(),  # scale of the feature, same cells
                 }
             )
 

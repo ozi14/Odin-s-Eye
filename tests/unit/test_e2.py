@@ -194,6 +194,7 @@ def test_features_are_scored_only_where_both_masks_hold():
         r = table.loc[("COMBINED", "[1,2)", feature)]
         assert (r.both_valid, r.either_valid) == (1, 2)
         assert r.mask_agreement == pytest.approx(0.5) and r.MAE == pytest.approx(1.0)
+        assert r.gt_mean_abs == 0.0  # GT values are 0 in the scored cell
 
 
 def test_window_table_counts_empty_bins_as_zero_and_rejects_extra_windows():
