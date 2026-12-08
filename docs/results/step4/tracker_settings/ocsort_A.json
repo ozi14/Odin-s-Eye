@@ -1,0 +1,69 @@
+{
+  "tracker": "ocsort",
+  "profile": "A",
+  "shared": {
+    "min_conf": 0.1,
+    "high_thresh": 0.6,
+    "birth_thresh": 0.6,
+    "max_lost_frames": 30,
+    "min_hits": 3
+  },
+  "specific": {
+    "iou_threshold": 0.3,
+    "delta_t": 3,
+    "inertia": 0.2,
+    "use_byte": false,
+    "asso_func": "iou",
+    "fuse_detection_score": false,
+    "motion_fusion": "off",
+    "use_cmc": false
+  },
+  "boxmot_kwargs": {
+    "min_conf": 0.1,
+    "det_thresh": 0.6,
+    "max_age": 30,
+    "min_hits": 3,
+    "iou_threshold": 0.3,
+    "delta_t": 3,
+    "inertia": 0.2,
+    "use_byte": false,
+    "asso_func": "iou",
+    "fuse_detection_score": false,
+    "motion_fusion": "off",
+    "use_cmc": false
+  },
+  "attributes_set_after_construction": {},
+  "effective": {
+    "config": {
+      "max_age": 30,
+      "max_obs": 50,
+      "min_hits": 3,
+      "iou_threshold": 0.3,
+      "asso_func": "iou",
+      "centroid_max_distance": 0.05,
+      "min_conf": 0.1,
+      "delta_t": 3,
+      "inertia": 0.2,
+      "use_byte": false,
+      "det_thresh": 0.6,
+      "motion_fusion": "off",
+      "motion_fusion_lambda": 0.98,
+      "motion_fusion_only_position": false,
+      "fuse_detection_score": false,
+      "use_cmc": false,
+      "cmc_method": "sof",
+      "cmc_min_conf": null
+    },
+    "runtime": {
+      "min_conf": 0.1,
+      "det_thresh": 0.6,
+      "max_age": 30,
+      "min_hits": 3,
+      "iou_threshold": 0.3,
+      "delta_t": 3,
+      "inertia": 0.2,
+      "use_byte": false
+    },
+    "attributes": {}
+  }
+}

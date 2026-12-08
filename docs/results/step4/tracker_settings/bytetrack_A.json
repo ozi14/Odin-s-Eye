@@ -1,0 +1,79 @@
+{
+  "tracker": "bytetrack",
+  "profile": "A",
+  "shared": {
+    "min_conf": 0.1,
+    "high_thresh": 0.6,
+    "birth_thresh": 0.6,
+    "max_lost_frames": 30,
+    "min_hits": 3
+  },
+  "specific": {
+    "match_thresh": 0.7,
+    "second_match_thresh": 0.5,
+    "unconfirmed_match_thresh": 0.7,
+    "fuse_first_associate": false,
+    "fuse_unconfirmed_associate": false,
+    "asso_func": "iou",
+    "duplicate_distance_thresh": 0.15,
+    "motion_fusion": "off",
+    "use_cmc": false
+  },
+  "boxmot_kwargs": {
+    "min_conf": 0.1,
+    "track_thresh": 0.6,
+    "max_lost_frames": 30,
+    "max_age": 30,
+    "min_hits": 3,
+    "match_thresh": 0.7,
+    "second_match_thresh": 0.5,
+    "unconfirmed_match_thresh": 0.7,
+    "fuse_first_associate": false,
+    "fuse_unconfirmed_associate": false,
+    "asso_func": "iou",
+    "duplicate_distance_thresh": 0.15,
+    "motion_fusion": "off",
+    "use_cmc": false
+  },
+  "attributes_set_after_construction": {
+    "det_thresh": 0.6
+  },
+  "effective": {
+    "config": {
+      "max_age": 30,
+      "max_obs": 50,
+      "min_hits": 3,
+      "iou_threshold": 0.3,
+      "asso_func": "iou",
+      "centroid_max_distance": 0.05,
+      "min_conf": 0.1,
+      "track_thresh": 0.6,
+      "match_thresh": 0.7,
+      "second_match_thresh": 0.5,
+      "unconfirmed_match_thresh": 0.7,
+      "max_lost_frames": 30,
+      "fuse_first_associate": false,
+      "fuse_unconfirmed_associate": false,
+      "motion_fusion": "off",
+      "motion_fusion_lambda": 0.98,
+      "motion_fusion_only_position": false,
+      "duplicate_distance_thresh": 0.15,
+      "use_cmc": false,
+      "cmc_method": "sof",
+      "cmc_min_conf": null
+    },
+    "runtime": {
+      "min_conf": 0.1,
+      "track_thresh": 0.6,
+      "max_lost_frames": 30,
+      "max_age": 30,
+      "min_hits": 3,
+      "match_thresh": 0.7,
+      "second_match_thresh": 0.5,
+      "unconfirmed_match_thresh": 0.7
+    },
+    "attributes": {
+      "det_thresh": 0.6
+    }
+  }
+}

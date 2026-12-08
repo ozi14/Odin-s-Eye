@@ -1,0 +1,18 @@
+# OC-SORT (Cao et al., CVPR 2023). Values from noahcao/OC_SORT: utils/args.py defaults and the
+# MOT20 command in docs/GET_STARTED.md (--track_thresh 0.4 --mot20). ADR-004.
+name: ocsort
+specific:
+  iou_threshold: 0.3              # --iou_thresh 0.3
+  delta_t: 3                      # --deltat 3
+  inertia: 0.2                    # --inertia 0.2 (BoxMOT default is 0.1)
+  use_byte: false                 # off by default and in the MOT20 command
+  asso_func: iou                  # --asso iou
+  fuse_detection_score: false
+  motion_fusion: "off"
+  use_cmc: false
+published:
+  min_conf: 0.1                   # inds_low = scores > 0.1 (only read with use_byte)
+  high_thresh: 0.4                # --track_thresh 0.4 for MOT20
+  birth_thresh: 0.4               # births come from unmatched boxes above det_thresh
+  max_lost_frames: 30             # OCSort(max_age=30), not scaled by fps
+  min_hits: 3                     # --min_hits 3

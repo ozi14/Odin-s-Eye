@@ -45,8 +45,8 @@ video ─► M1 Perception (detect + track) ─► tracks.parquet ─► M2 Crow
 | 1 | Data I/O | MOT20 GT → `gt_tracks` parquet, streaming frame reader | Taha | ✅ |
 | 2 | **E0** evaluator validation | TrackEval wrapper validated (ADR-002), 92/92 checks | Taha | ✅ |
 | 3 | Detection | YOLO26m detections, conf 0.1, all 4 sequences ([results](docs/results/step3/README.md)) | Taha | ✅ done (recall 81–87%) |
-| 4 | Tracking | BoxMOT trackers + fixed v3 ByteTrack → `tracks.parquet` | Taha | |
-| 5 | **E1** tracker comparison | HOTA / IDF1 / IDSW tables by density | Jinsha | |
+| 4 | Tracking | ByteTrack, OC-SORT, BoT-SORT (BoxMOT, motion only) → `tracks-1.0` (ADR-004, [results](docs/results/step4/README.md)) | Taha | ✅ done (adapter verified on GT input; ByteTrack at its published ceiling) |
+| 5 | **E1** tracker comparison | HOTA / IDF1 / IDSW tables by frame and local density ([results](docs/results/step4/README.md)) | Jinsha (scorer), Taha (runs) | ✅ done (best HOTA 55.8, BoT-SORT) |
 | 6 | M2 crowd state | `crowd_state.parquet` (16×16 grid, 12 features per cell, 1-s windows) | Taha | |
 | 7 | **E2** crowd-state accuracy | predicted vs GT crowd-state error by density | Jinsha | |
 | 8 | Visuals + demo | heatmaps, flow overlays, demo video, failure examples | Shourya | |
@@ -123,7 +123,7 @@ rationale: [`docs/decisions/ADR-001-tracks-format.md`](docs/decisions/ADR-001-tr
 **`gt_tracks-1.0`**: the same columns plus `consider` (bool), `mot_class` (int16; 1 pedestrian,
 7 static person, ...) and `visibility` (float32). Stored unfiltered.
 
-**`crowd_state-1.0`**: defined in step 6 (ADR-003).
+**`crowd_state-1.0`**: defined in step 6 (its own ADR).
 
 ```python
 from odins_eye.io.schemas import TRACKS_SCHEMA, GT_TRACKS_SCHEMA, read_table, write_table
@@ -252,7 +252,7 @@ python scripts/91_e0_validate_eval.py    # E0
 ## Repository layout
 
 ```
-configs/                Hydra configs: config.yaml, data/mot20.yaml, e0.yaml
+configs/                Hydra configs: config.yaml, data/, perception/detector/, tracker/, detect/track/e0/e1.yaml
 src/odins_eye/
 ├── io/                 frozen formats (schemas), MOT read/write, seqinfo, streaming frames
 ├── perception/         M1: detector wrapper, tracker adapters, interpolation      (steps 3-4)
@@ -261,7 +261,7 @@ src/odins_eye/
 └── utils/              paths, experiment folders
 scripts/                entry points, numbered by stage (00_, 10_, 20_, 9x_ for evaluation)
 tests/                  unit/ (no data needed) and integration/ (skipped without MOT20)
-docs/decisions/         ADR-001 tracks format, ADR-002 evaluation, ADR-003 detector
+docs/decisions/         ADR-001 tracks format, ADR-002 evaluation, ADR-003 detector, ADR-004 trackers
 docs/results/           per-step results (tables, small figures, run metadata)
 data/                   NOT in git (see above)
 experiments/            NOT in git: one folder per run

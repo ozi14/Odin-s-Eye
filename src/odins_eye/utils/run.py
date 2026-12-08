@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import datetime as dt
+import hashlib
 import json
 import subprocess
 from pathlib import Path
@@ -10,6 +11,15 @@ from pathlib import Path
 from omegaconf import DictConfig, OmegaConf
 
 from odins_eye.utils.paths import EXPERIMENTS_DIR, PROJECT_ROOT
+
+
+def sha256_file(path: str | Path) -> str:
+    """Hex sha256 of a file, read in 1 MiB chunks (pins the exact inputs of a run)."""
+    h = hashlib.sha256()
+    with open(path, "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
 
 
 def git_state() -> dict:
