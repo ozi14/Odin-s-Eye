@@ -27,8 +27,9 @@
 
 Profile B (static MOT20 values from the original repos): ByteTrack high 0.6 / birth 0.7 / lifetime 30;
 OC-SORT high = birth 0.4 / lifetime 30 / min_hits 3; BoT-SORT high 0.6 / birth 0.7 / lifetime 30. The
-originals' track buffer is 30 effective: their evaluation code passes `frame_rate=30`. Sources with line
-numbers are in the comments of `configs/tracker/*.yaml`.
+originals' track buffer is 30 effective: their evaluation code passes `frame_rate=30`. The source file
+and flag of each value are in the comments of `configs/tracker/*.yaml`. OC-SORT's 0.4 and ByteTrack's
+match 0.7 come from the authors' MOT20 test-set commands, the only MOT20 settings they publish.
 
 Method-specific (both profiles): ByteTrack match 0.7 (MOT20 README), second pass 0.5, unconfirmed 0.7,
 no score fusion (`--mot20`), Kalman `xyah`. OC-SORT IoU 0.3, `delta_t` 3, inertia 0.2 (BoxMOT default
@@ -54,21 +55,26 @@ fusion, Kalman `xywh`, no embeddings.
 - The tracker is updated on every frame, including empty ones (MOT20 has no empty detection frames).
 
 ## Acceptance test (before any result)
-Scored GT boxes (score 1.0) fed in as detections, then E1. The rule fixed in advance was combined
-HOTA >= 98 and every lost box explained.
+Scored GT boxes (score 1.0) fed in as detections, then E1. Pass rule, agreed in the planning
+discussion before the runs (first committed with this ADR): combined HOTA >= 98 and the lost boxes
+explained. The structural prediction (`scripts/tools/acceptance_structural_fn.py`) counts the boxes a
+perfectly associating tracker cannot output, from the confirmation rules above.
 
 | Tracker | HOTA | LocA | FP | FN (structural prediction) | Verdict |
 |---|---|---|---|---|---|
 | BoT-SORT | 99.53 | 99.19 | 0 | 1,823 (1,852) | pass |
 | OC-SORT | 98.66 | 100.00 | 0 | 5,480 (5,544) | pass |
-| ByteTrack | 95.31 | 96.37 | 3,924 | 5,899 (1,852) | adapter verified; ByteTrack ceiling |
+| ByteTrack | 95.31 | 96.37 | 3,924 | 5,899 (1,852) | fails the rule; adapter verified; accepted as its ceiling |
 
-The structural prediction counts the boxes a perfectly associating tracker cannot output, from the
-confirmation rules above. ByteTrack's extra loss is its `xyah` Kalman filter: the aspect ratio has
-process std 1e-2 and measurement std 1e-1, the same constants as the original `kalman_filter.py`, so the
-reported width lags the detection. On MOT20-05, 2,492 output boxes have IoU < 0.5 with their own source
-detection; changing only the Kalman type to `xywh` gives 0. **Decision: keep ByteTrack as published** and
-report each tracker's GT-input HOTA as its ceiling. ByteTrack with `xywh` would be BoT-SORT without CMC.
+ByteTrack's extra loss is its `xyah` Kalman filter: the aspect ratio has process std 1e-2 and
+measurement std 1e-1, the same constants as the original `kalman_filter.py`, and the original also
+reports the Kalman mean, so the reported width lags the detection. 3,906 output boxes have IoU < 0.5
+with their own source detection (1,409 on MOT20-03, 2,492 on MOT20-05); on MOT20-05, changing only the
+Kalman type to `xywh` gives 0. 3,899 boxes miss every GT box of their frame and explain 3,899 of the
+3,924 FP and, with the structural count, 5,751 of the 5,899 FN (148 FN and 25 FP not itemised).
+**Decision (Taha): keep ByteTrack as published** and report each tracker's GT-input HOTA as its
+ceiling. With `xywh` and no ReID/CMC, BoxMOT's ByteTrack and BoT-SORT update loops are structurally
+the same, so the change would duplicate the BoT-SORT row (code comparison, not run on real detections).
 Profiles A and B give byte-identical GT-input tracks (every score 1.0 is above every threshold).
 
 ## Not decided here
@@ -77,6 +83,6 @@ adaptive thresholds, OC-SORT with `use_byte`.
 
 ## Result summary (E1, COMBINED; full tables in docs/results/step4)
 Profile A HOTA: BoT-SORT 55.78, ByteTrack 54.80, OC-SORT 50.76. Profile B: 55.44, 54.54, 54.23. The
-ranking holds in both profiles. OC-SORT gains 3.5 HOTA in B because with `use_byte` off it uses only
+HOTA ranking holds in both profiles. OC-SORT gains 3.5 HOTA in B because with `use_byte` off it uses only
 boxes above `high_thresh` (0.4 instead of 0.6). For density claims use local (grid) density: frame
-density bins coincide with sequences.
+density bins largely coincide with sequences.

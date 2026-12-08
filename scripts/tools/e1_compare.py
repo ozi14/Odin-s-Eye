@@ -7,7 +7,8 @@ the tracking run E1 read (the newest one finished before E1 started). It then ch
   - neither run was made on a dirty tree,
   - every tracking run on the same detections read identical input files (inputs.json path and
     sha256), and those files are unchanged on disk,
-and writes overall, frame-density and grid-density tables plus provenance.json.
+and writes overall, frame-density and grid-density tables, provenance.json, and copies of the
+scored tracking runs' records (tracking_summary.csv, tracker_settings/, env.json).
 
 Usage: python scripts/tools/e1_compare.py <out_dir>
 """
@@ -100,6 +101,27 @@ def check_same_inputs(provenance: dict) -> dict[str, bool]:
     return same
 
 
+def write_run_records(provenance: dict, out_dir: Path) -> None:
+    """Copy the scored tracking runs' records: timing, tracker settings, one shared env.json."""
+    summaries, envs = [], {}
+    (out_dir / "tracker_settings").mkdir(parents=True, exist_ok=True)
+    for pred, rec in sorted(provenance.items()):
+        run = EXPERIMENTS_DIR / rec["track_run"]
+        detections, name = Path(pred).parts[-2:]
+        s = pd.read_csv(run / "summary.csv")
+        s.insert(0, "run", name)
+        s.insert(0, "detections", detections)
+        summaries.append(s)
+        envs[rec["track_run"]] = (run / "env.json").read_text()
+        if detections != "gt":
+            settings = (run / "tracker_settings.json").read_text()
+            (out_dir / "tracker_settings" / f"{name}.json").write_text(settings)
+    if len(set(envs.values())) != 1:
+        raise SystemExit(f"tracking runs ran in different environments: {sorted(envs)}")
+    pd.concat(summaries).to_csv(out_dir / "tracking_summary.csv", index=False)
+    (out_dir / "env.json").write_text(next(iter(envs.values())))
+
+
 def main(out_dir: Path) -> None:
     rows, provenance = collect()
     same = check_same_inputs(provenance)
@@ -129,6 +151,7 @@ def main(out_dir: Path) -> None:
     (out_dir / "provenance.json").write_text(
         json.dumps({"same_detection_files": same, "runs": provenance}, indent=2) + "\n"
     )
+    write_run_records(provenance, out_dir)
     print(overall.round(2).to_string(index=False))
     for kind, data in (("frame", frame), ("grid", grid)):
         d = pd.DataFrame(data)
