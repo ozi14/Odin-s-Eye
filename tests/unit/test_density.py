@@ -145,3 +145,80 @@ def test_grid_anchor_has_no_default(toy_seq, tmp_path):
             rows=1,
             cols=1,
         )
+
+
+def test_cell_of_a_box_uses_its_feet_and_clips_to_the_image():
+    from pathlib import Path
+
+    import numpy as np
+
+    from odins_eye.eval.density import _cells
+    from odins_eye.io.seqinfo import SeqInfo
+
+    info = SeqInfo("toy", Path("."), 25.0, 1, im_width=40, im_height=40)
+    # ltwh boxes on a 4x4 grid of 10 px cells:
+    # - feet (10, 4) -> col 1 by the x center (the left edge 6 would give col 0)
+    # - feet (8, 4) -> col 0 by the x center (the right edge 16 would give col 1)
+    # - feet exactly on the bottom edge y = H -> last row, not out of range
+    # - box beyond the right and bottom edges -> clipped to the last cell
+    # - box above-left of the image -> clipped to the first cell
+    boxes = np.array(
+        [
+            [6.0, 0.0, 8.0, 4.0],
+            [0.0, 0.0, 16.0, 4.0],
+            [12.0, 30.0, 6.0, 10.0],
+            [35.0, 32.0, 10.0, 20.0],
+            [-6.0, -9.0, 4.0, 4.0],
+        ]
+    )
+    assert _cells(boxes, info, 4, 4, "bottom_center").tolist() == [1, 0, 13, 15, 0]
+    assert _cells(boxes, info, 4, 4, "center").tolist() == [1, 0, 13, 15, 0]
+    # center (15, 8) is in row 0, feet (15, 14) in row 1
+    tall = np.array([[12.0, 2.0, 6.0, 12.0]])
+    assert _cells(tall, info, 4, 4, "center").tolist() == [1]
+    assert _cells(tall, info, 4, 4, "bottom_center").tolist() == [5]
+
+
+def test_unmatched_prediction_is_binned_by_its_own_feet(toy_seq, tmp_path):
+    # 32x24 image, 2 rows of 12 px. GT person in row 1; an FP whose center is in row 0
+    # but feet in row 1 must count in the occupied cell (bin 1) with bottom_center.
+    (toy_seq / "gt" / "gt.txt").write_text("1,1,4,14,6,8,1,1,1\n")
+    seq = toy_seq.name
+    predictions = pd.DataFrame(
+        [(seq, 1, 1, 4, 14, 10, 22, 1, "body"), (seq, 1, 2, 20, 4, 26, 16, 1, "body")],
+        columns=TRACKS_SCHEMA.names,
+    )
+    work = tmp_path / "mot"
+    metrics = evaluate_tracks({seq: predictions}, toy_seq.parent, work)
+    fp = {}
+    for anchor in ("center", "bottom_center"):
+        _, grid = evaluate_density_bins(
+            work,
+            "tracker",
+            toy_seq.parent,
+            metrics,
+            "MOT20",
+            frame_bins=[0, 1],
+            grid_bins=[0, 1],
+            rows=2,
+            cols=1,
+            anchor=anchor,
+        )
+        fp[anchor] = grid.loc[COMBINED, "FP"].to_dict()
+    assert fp == {"center": {"0": 1, "1+": 0}, "bottom_center": {"0": 0, "1+": 1}}
+
+
+def test_unknown_anchor_is_rejected(toy_seq, tmp_path):
+    with pytest.raises(ValueError, match="anchor"):
+        evaluate_density_bins(
+            tmp_path,
+            "t",
+            toy_seq.parent,
+            pd.DataFrame(),
+            "MOT20",
+            frame_bins=[0],
+            grid_bins=[0],
+            rows=1,
+            cols=1,
+            anchor="head",
+        )
