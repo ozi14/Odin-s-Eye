@@ -1,10 +1,12 @@
 """Collect Step 4 / E1 results into comparison tables and check their provenance.
 
 For every tracks folder data/interim/tracks/<detections>/<tracker>_<profile>/ this finds the
-latest E1 run that scored it (by the predictions_dir in its config.yaml, not by folder name) and
-the latest tracking run that wrote it. It then checks that
-  - the parquet files E1 scored are byte-identical to the tracking run's outputs.json,
-  - every tracking run on the same detections read identical input files (inputs.json sha256),
+newest E1 run that scored it (by the predictions_dir in its config.yaml, not by folder name) and
+the tracking run E1 read (the newest one finished before E1 started). It then checks that
+  - the parquet files on disk still have that tracking run's sha256 (outputs.json),
+  - neither run was made on a dirty tree,
+  - every tracking run on the same detections read identical input files (inputs.json path and
+    sha256), and those files are unchanged on disk,
 and writes overall, frame-density and grid-density tables plus provenance.json.
 
 Usage: python scripts/tools/e1_compare.py <out_dir>
@@ -26,42 +28,54 @@ from odins_eye.utils.run import sha256_file
 OVERALL = ["HOTA", "DetA", "AssA", "LocA", "MOTA", "IDF1", "IDSW", "FP", "FN", "IDs", "GT_IDs"]
 
 
-def _latest(paths: list[Path]) -> Path:
-    """Newest run: date prefix first, then the same-day -2, -3, ... suffix."""
-
-    def key(p: Path) -> tuple[str, int]:
-        m = re.fullmatch(r"(\d{8})_.*?(?:-(\d+))?", p.name)
-        return (m.group(1), int(m.group(2) or 1))
-
-    return max(paths, key=key)
+def _mtime(path: Path) -> float:
+    return path.stat().st_mtime
 
 
 def collect() -> tuple[list[dict], dict]:
+    """One row per tracks folder: its newest E1 run and the tracking run that E1 actually scored.
+
+    Runs are ordered by when they were written, not by folder name. The scored tracking run is the
+    newest one whose outputs.json was written before the E1 run started (config.yaml), and the
+    files on disk must still have that run's hashes, so E1 provably read those bytes.
+    """
     e1_runs: dict[str, list[Path]] = {}
     for cfg_path in EXPERIMENTS_DIR.glob("*_e1_*/config.yaml"):
         pred = yaml.safe_load(cfg_path.read_text()).get("predictions_dir")
-        if pred:
+        if pred and (cfg_path.parent / "metrics.csv").is_file():
             e1_runs.setdefault(pred.rstrip("/"), []).append(cfg_path.parent)
 
     rows, provenance = [], {}
     for pred, runs in sorted(e1_runs.items()):
         detections, name = Path(pred).parts[-2:]
         tracker, profile = name.rsplit("_", 1)
-        e1 = _latest(runs)
+        e1 = max(runs, key=lambda p: _mtime(p / "config.yaml"))
         pattern = re.compile(rf"\d{{8}}_track_{re.escape(name)}__{re.escape(detections)}(-\d+)?")
-        track_runs = [p for p in EXPERIMENTS_DIR.iterdir() if pattern.fullmatch(p.name)]
+        track_runs = [
+            p
+            for p in EXPERIMENTS_DIR.iterdir()
+            if pattern.fullmatch(p.name)
+            and (p / "outputs.json").is_file()
+            and _mtime(p / "outputs.json") < _mtime(e1 / "config.yaml")
+        ]
         if not track_runs:
-            raise SystemExit(f"no tracking run record for {pred}")
-        track = _latest(track_runs)
+            raise SystemExit(f"no tracking run finished before {e1.name} for {pred}")
+        track = max(track_runs, key=lambda p: _mtime(p / "outputs.json"))
         outputs = json.loads((track / "outputs.json").read_text())
         for rec in outputs.values():
             if sha256_file(PROJECT_ROOT / rec["path"]) != rec["sha256"]:
-                raise SystemExit(f"{rec['path']} changed after {track.name} wrote it")
+                raise SystemExit(f"{rec['path']} differs from what {e1.name} scored ({track.name})")
+        gits = {
+            k: json.loads((run / "git.json").read_text())
+            for k, run in (("track", track), ("e1", e1))
+        }
+        if any(g["dirty"] for g in gits.values()):
+            raise SystemExit(f"{pred}: a run was made on a dirty tree: {gits}")
         provenance[pred] = {
             "e1_run": e1.name,
             "track_run": track.name,
-            "track_commit": json.loads((track / "git.json").read_text()),
-            "e1_commit": json.loads((e1 / "git.json").read_text()),
+            "track_commit": gits["track"],
+            "e1_commit": gits["e1"],
             "inputs": json.loads((track / "inputs.json").read_text()),
         }
         rows.append({"detections": detections, "tracker": tracker, "profile": profile, "e1": e1})
@@ -69,12 +83,21 @@ def collect() -> tuple[list[dict], dict]:
 
 
 def check_same_inputs(provenance: dict) -> dict[str, bool]:
+    """Per detection set: every tracking run read the same files, and they are still on disk."""
     by_dets: dict[str, set] = {}
     for pred, rec in provenance.items():
         dets = Path(pred).parts[-2]
-        digest = tuple(sorted((s, r["sha256"]) for s, r in rec["inputs"].items()))
+        digest = tuple(sorted((s, r["path"], r["sha256"]) for s, r in rec["inputs"].items()))
         by_dets.setdefault(dets, set()).add(digest)
-    return {dets: len(digests) == 1 for dets, digests in by_dets.items()}
+    same = {}
+    for dets, digests in by_dets.items():
+        on_disk = all(
+            (PROJECT_ROOT / p).is_file() and sha256_file(PROJECT_ROOT / p) == h
+            for d in digests
+            for _, p, h in d
+        )
+        same[dets] = len(digests) == 1 and on_disk
+    return same
 
 
 def main(out_dir: Path) -> None:
@@ -111,7 +134,9 @@ def main(out_dir: Path) -> None:
         d = pd.DataFrame(data)
         d = d[d["detections"] != "gt"]
         order = list(dict.fromkeys(d["density_bin"]))  # E1 bin order, not alphabetical
-        pivot = d.pivot_table(index="density_bin", columns=["tracker", "profile"], values="HOTA")
+        pivot = d.pivot_table(
+            index="density_bin", columns=["detections", "tracker", "profile"], values="HOTA"
+        )  # detections level kept: never average two detection sets
         pivot = pivot.reindex(order)
         print(f"\nHOTA by {kind} density (COMBINED)\n{pivot.round(2).to_string()}")
     print(f"\nsame detection files per detection set: {same}\nwritten to {out_dir}")
