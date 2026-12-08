@@ -77,7 +77,7 @@ def _load(folder: Path, seqs, producers, record) -> tuple[pd.DataFrame, pd.DataF
 
 
 def _tag_rows(df: pd.DataFrame, tag: str, tracker: str) -> pd.DataFrame:
-    df = df.reset_index()
+    df = df.reset_index(drop=isinstance(df.index, pd.RangeIndex))
     df.insert(0, "tracker", tracker)
     df.insert(0, "tag", tag)
     return df

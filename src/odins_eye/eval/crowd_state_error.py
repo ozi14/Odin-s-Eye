@@ -98,8 +98,10 @@ def count_table(pairs: pd.DataFrame, edges: list[float]) -> pd.DataFrame:
 
 def window_count_table(gt_glob: pd.DataFrame, pred_glob: pd.DataFrame, frame_edges) -> pd.DataFrame:
     """Per GT people-per-frame bin (lower bounds, open top): windows, MAE, bias, relative error."""
-    g = gt_glob.merge(pred_glob, on=["video_id", "window_id"], suffixes=("_gt", "_pred"))
-    if len(g) != len(gt_glob):
+    g = gt_glob.merge(
+        pred_glob, on=["video_id", "window_id"], suffixes=("_gt", "_pred"), validate="one_to_one"
+    )
+    if not len(g) == len(gt_glob) == len(pred_glob):
         raise ValueError("GT and prediction do not cover the same windows")
     edges = [float(e) for e in frame_edges]
     labels = [f"{a:g}-{b:g}" for a, b in zip(edges[:-1], edges[1:], strict=True)]
@@ -123,7 +125,9 @@ def window_count_table(gt_glob: pd.DataFrame, pred_glob: pd.DataFrame, frame_edg
             }
         )
 
-    return _per_seq(g, ["bin"], agg)
+    out = _per_seq(g, ["bin"], agg)
+    out["windows"] = out["windows"].fillna(0).astype(int)
+    return out
 
 
 def _angle_deg(ax, ay, bx, by) -> np.ndarray:
@@ -136,7 +140,7 @@ def flow_table(pairs: pd.DataFrame, edges: list[float], tau: float) -> pd.DataFr
     p = _with_bins(pairs, edges)
     gt_speed = np.hypot(p["f2_vx_gt"], p["f3_vy_gt"])
     pred_speed = np.hypot(p["f2_vx_pred"], p["f3_vy_pred"])
-    p["gt_moving"] = p["flow_valid_gt"] & (gt_speed >= tau * p["h_median_gt"]) & (gt_speed > 0)
+    p["gt_moving"] = p["flow_valid_gt"] & (gt_speed >= tau * p["h_median_gt"])
     p["covered"] = p["gt_moving"] & p["flow_valid_pred"]
     p["angle"] = _angle_deg(p["f2_vx_pred"], p["f3_vy_pred"], p["f2_vx_gt"], p["f3_vy_gt"])
     with np.errstate(invalid="ignore", divide="ignore"):

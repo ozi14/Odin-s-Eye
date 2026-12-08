@@ -194,3 +194,12 @@ def test_features_are_scored_only_where_both_masks_hold():
         r = table.loc[("COMBINED", "[1,2)", feature)]
         assert (r.both_valid, r.either_valid) == (1, 2)
         assert r.mask_agreement == pytest.approx(0.5) and r.MAE == pytest.approx(1.0)
+
+
+def test_window_table_counts_empty_bins_as_zero_and_rejects_extra_windows():
+    _, gglob = _encode(_crowd(), "gt")
+    table = window_count_table(gglob, gglob, [0, 50, 100])
+    assert table["windows"].notna().all() and table.loc[("COMBINED", "100+"), "windows"] == 0
+    extra = pd.concat([gglob, gglob.iloc[:1].assign(window_id=99)])
+    with pytest.raises(ValueError, match="windows"):
+        window_count_table(gglob, extra, [0, 50, 100])

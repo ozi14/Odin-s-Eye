@@ -364,3 +364,35 @@ def test_global_undefined_values_are_nan_and_density_change_is_the_largest_rise(
     assert glob.loc[1, "max_density_change"] == pytest.approx(0.0)
     assert np.isnan(glob.loc[1, "vx"]) and np.isnan(glob.loc[1, "vy"])
     assert np.isnan(glob.loc[1, "max_counter_flow"])
+
+
+def test_density_change_is_zero_when_no_cell_rises():
+    # G = 1: the only cell goes from 2 people to 1, so nothing rises
+    cfg = CrowdStateConfig(
+        grid=1, window_s=1.0, min_velocity_frames=10, stationary_heights_per_s=0.1
+    )
+    rows = [(f, 1, 50, 50) for f in range(1, 51)] + [(f, 2, 60, 50) for f in range(1, 26)]
+    _, glob, _ = encode_sequence(_tracks(rows), _info(160, 50), cfg, "gt")
+    assert glob.loc[1, "max_density_change"] == 0.0
+
+
+def test_a_sequence_without_tracks_gives_an_empty_crowd():
+    empty = _tracks([(1, 1, 5, 5)]).iloc[:0]
+    cells, glob, meta = encode_sequence(empty, _info(160, 50), CFG16, "gt")
+    assert len(cells) == 2 * 256 and not cells.occupied.any()
+    assert (cells[FEATURES] == 0).all().all()
+    assert glob.total_count.tolist() == [0.0, 0.0] and meta["track_windows"] == 0
+
+
+@pytest.mark.parametrize(
+    ("change", "message"),
+    [
+        (lambda df: df.assign(anchor="foot"), "anchor"),
+        (lambda df: df.assign(x1=np.where(df.frame == 3, np.nan, df.x1)), "finite"),
+        (lambda df: pd.concat([df, df.iloc[:1]]), "twice"),
+    ],
+)
+def test_bad_track_tables_are_rejected(change, message):
+    tracks = _tracks([(f, 1, 50, 50) for f in range(1, 26)])
+    with pytest.raises(ValueError, match=message):
+        encode_sequence(change(tracks), _info(160, 25), CFG16, "gt")

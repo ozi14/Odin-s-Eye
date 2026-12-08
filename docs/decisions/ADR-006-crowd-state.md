@@ -74,7 +74,7 @@ say which zeros are measurements.
 | f5 | divergence | ∂vx/∂x + ∂vy/∂y of the (f2, f3) field, 1/s (`deriv_valid`); includes perspective expansion |
 | f6 | curl | ∂vy/∂x − ∂vx/∂y, 1/s (`deriv_valid`) |
 | f7 | direction_entropy | Shannon entropy in bits of the 8-bin heading histogram of moving tracks; bin = floor(((θ + 22.5) mod 360) / 45), so bins are centred on 0°, 45°, …, 315° and 22.5° belongs to bin 1 (`dir_valid`). Its maximum is log2(min(n_moving, 8)) |
-| f8 | counter_flow | share of moving tracks whose velocity has a negative dot product with the mean velocity of the moving tracks (heading > 90° away) (`dir_valid`). When that mean is near zero (balanced opposing streams) the reference direction is noisy, but f8 stays near 0.5 for any reference |
+| f8 | counter_flow | share of moving tracks whose velocity has a negative dot product with the mean velocity of the moving tracks (heading > 90° away) (`dir_valid`). When that mean is near zero (balanced opposing streams) the reference direction is noisy, but f8 stays near 0.5 for most references; with an exactly zero mean every dot product is 0 and f8 = 0 |
 | f9 | stationary | share of velocity tracks that are not moving (`flow_valid`) |
 | f10 | births | tracks whose first frame f_first > 1 lies in the window, in the cell of that first anchor, per second |
 | f11 | deaths | tracks whose last frame f_last < N lies in the window, in the cell of that last anchor, per second |
@@ -95,14 +95,14 @@ G = 8.
 ## Global features (8 per window), `crowd_global-1.0`
 total_count = Σ f0; count_change = (total_count_w − total_count_{w−1}) / Δt; mean_density = mean f1
 over occupied cells; max_density = max f1; max_density_change = the largest per-cell **rise**,
-max over cells (f1_w − f1_{w−1}) / Δt (the spec's "maximum density change per second", signed so that
+max(0, max over cells (f1_w − f1_{w−1})) / Δt (the spec's "maximum density change per second", signed so that
 it is the density rise M4 looks for; 0 when no cell rises); vx, vy = mean velocity of all velocity
 tracks, each track weighted equally (people near the camera dominate because their px/s is larger);
 max_counter_flow = max f8 over `dir_valid` cells.
 
 **NaN marks an undefined global value:** count_change and max_density_change in window 0, mean_density
 without an occupied cell, vx / vy without a velocity track, max_counter_flow without a `dir_valid` cell.
-E2 skips NaN pairs; a later consumer of the §7.4 `g [W, 8]` tensor must mask them.
+E2 uses only total_count among the globals (never NaN); a later consumer of the §7.4 `g [W, 8]` tensor must mask them.
 
 ## Formats
 - `crowd_state-1.0` (one parquet per sequence, dense: every window × every cell): video_id, source,

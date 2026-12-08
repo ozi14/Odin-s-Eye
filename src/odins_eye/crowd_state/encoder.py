@@ -41,6 +41,7 @@ GLOBAL_FEATURES = [
     "max_counter_flow",
 ]
 MASKS = ["occupied", "flow_valid", "speed_valid", "dir_valid", "deriv_valid"]
+ANCHOR_TYPES = ("body", "head")  # body -> feet, head -> box centre (ADR-005)
 HEADING_BINS = 8  # bins centred on 0, 45, ..., 315 deg
 MIN_SPEED_TRACKS = 2  # speed_valid: n_velocity >= 2
 MIN_DIR_TRACKS = 3  # dir_valid: n_moving >= 3
@@ -83,13 +84,19 @@ def window_length(window_s: float, fps: float) -> int:
 def _prepare(tracks: pd.DataFrame, info: SeqInfo, cfg: CrowdStateConfig) -> pd.DataFrame:
     """Anchor point, cell and window of every track row, sorted by track and frame."""
     anchors = tracks["anchor"].unique()
-    if len(anchors) != 1:
+    if len(anchors) > 1:
         raise ValueError(f"a sequence must use one anchor type, got {sorted(anchors)}")
+    if len(anchors) and anchors[0] not in ANCHOR_TYPES:
+        raise ValueError(f"anchor must be one of {ANCHOR_TYPES}, got {anchors[0]!r}")
     if len(tracks) and (tracks["frame"].max() > info.seq_length or tracks["frame"].min() < 1):
         raise ValueError(f"frames must lie in 1..{info.seq_length}")
     x1, y1, x2, y2 = (tracks[c].to_numpy(np.float64) for c in ("x1", "y1", "x2", "y2"))
+    if not np.isfinite(np.concatenate([x1, y1, x2, y2])).all():
+        raise ValueError("box coordinates must be finite")
+    if tracks.duplicated(["track_id", "frame"]).any():
+        raise ValueError("a track appears twice in the same frame")
     x = (x1 + x2) / 2
-    y = y2 if anchors[0] == "body" else (y1 + y2) / 2
+    y = (y1 + y2) / 2 if len(anchors) and anchors[0] == "head" else y2
     g = cfg.grid
     col = np.clip(np.floor(x / info.im_width * g), 0, g - 1).astype(np.int64)
     row = np.clip(np.floor(y / info.im_height * g), 0, g - 1).astype(np.int64)
@@ -111,8 +118,11 @@ def _prepare(tracks: pd.DataFrame, info: SeqInfo, cfg: CrowdStateConfig) -> pd.D
 def _track_windows(df: pd.DataFrame, info: SeqInfo, cfg: CrowdStateConfig) -> pd.DataFrame:
     keys = ["track_id", "window_id"]
     if df.empty:
-        cols = [*keys, "n", "home_cell", "h", "vx", "vy", "speed", "has_velocity", "moving"]
-        return pd.DataFrame(columns=[*cols, "heading_deg", "heading_bin"])
+        ints = [*keys, "n", "home_cell", "heading_bin"]
+        floats = ["h", "vx", "vy", "speed", "heading_deg"]
+        empty = {**{k: np.int64 for k in ints}, **{k: np.float64 for k in floats}}
+        empty |= {"has_velocity": bool, "moving": bool}
+        return pd.DataFrame({k: pd.Series(dtype=v) for k, v in empty.items()})
     # home cell = modal cell; ties go to the cell of the latest frame
     per_cell = df.groupby([*keys, "cell"], sort=False).agg(
         k=("frame", "size"), last=("frame", "max")
@@ -333,7 +343,7 @@ def encode_sequence(
     change[1:] = np.diff(total) / dt_window
     density_change = np.full(n_windows, np.nan)  # largest per-cell rise (M4 'density rise')
     if n_windows > 1:
-        density_change[1:] = np.diff(f1, axis=0).max(axis=1) / dt_window
+        density_change[1:] = np.maximum(np.diff(f1, axis=0).max(axis=1), 0.0) / dt_window
     vel_count = np.bincount(vw, minlength=n_windows)
     with np.errstate(invalid="ignore", divide="ignore"):
         g_vx = np.where(vel_count > 0, np.bincount(vw, vt["vx"], n_windows) / vel_count, np.nan)
