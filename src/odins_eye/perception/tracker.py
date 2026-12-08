@@ -14,6 +14,9 @@ ByteTrack and BoT-SORT confirm a track when it matches a second time; only OC-SO
 min_hits. OC-SORT starts tracks from every unmatched high-score box, so its birth threshold
 cannot differ from high_thresh. BoxMOT ByteTrack ties birth to track_thresh in its constructor,
 so a different birth value is set on the attribute it reads (`det_thresh`).
+With max_lost_frames = 30, ByteTrack and BoT-SORT can re-find a track after 31 missed frames and
+OC-SORT after 30: the removed track stays in the lost pool for one more update in the original
+ByteTrack code order too. This one-frame difference is inherited, not tuned (ADR-004).
 """
 
 from __future__ import annotations
@@ -69,6 +72,11 @@ def boxmot_kwargs(name: str, shared: Mapping, specific: Mapping) -> tuple[dict, 
     kwargs |= dict(specific)
 
     attrs: dict[str, float] = {}
+    if name in ("bytetrack", "botsort") and shared["birth_thresh"] < shared["high_thresh"]:
+        raise ValueError(
+            f"{name}: birth_thresh below high_thresh never applies (births come "
+            "only from the high pool)"
+        )
     if name == "bytetrack":
         attrs["det_thresh"] = shared["birth_thresh"]
     elif name == "ocsort" and shared["birth_thresh"] != shared["high_thresh"]:
@@ -77,25 +85,30 @@ def boxmot_kwargs(name: str, shared: Mapping, specific: Mapping) -> tuple[dict, 
 
 
 def build_tracker(name: str, shared: Mapping, specific: Mapping):
-    """Create the tracker and prove that every requested setting is the one it will use.
+    """Create the tracker and check that every requested setting is the one it will use.
 
-    Returns (tracker, effective) where effective = {"config": all BoxMOT config fields,
-    "attributes": the post-construction overrides}. Raises if BoxMOT changed or dropped a value.
+    Returns (tracker, effective): effective["config"] holds all BoxMOT config fields,
+    effective["runtime"] the tracker attributes with a requested name (what the update loop
+    reads), effective["attributes"] the post-construction overrides. Raises if BoxMOT changed or
+    dropped a value in the config or at runtime. Whether an override is actually READ is a
+    behaviour question, covered by the unit tests (e.g. a 0.65 box must not start a track when
+    birth is 0.7).
     """
-    from boxmot.trackers.common.factory import create_tracker
+    from boxmot.trackers.common import factory
 
     kwargs, attrs = boxmot_kwargs(name, shared, specific)
-    tracker = create_tracker(name, **kwargs)
+    tracker = factory.create_tracker(name, **kwargs)
     for attr, value in attrs.items():
         setattr(tracker, attr, value)
 
     config = dataclasses.asdict(tracker.config)
     config.pop("edgetam", None)  # optional segmentation guidance, never used here
+    runtime = {k: getattr(tracker, k) for k in kwargs if hasattr(tracker, k)}
     wrong = {k: (v, config.get(k, "<missing>")) for k, v in kwargs.items() if config.get(k) != v}
-    wrong |= {a: (v, getattr(tracker, a)) for a, v in attrs.items() if getattr(tracker, a) != v}
+    wrong |= {f"runtime.{k}": (kwargs[k], v) for k, v in runtime.items() if v != kwargs[k]}
     if wrong:
         raise ValueError(f"{name}: settings not applied (requested, effective): {wrong}")
-    return tracker, {"config": config, "attributes": dict(attrs)}
+    return tracker, {"config": config, "runtime": runtime, "attributes": dict(attrs)}
 
 
 def track_sequence(

@@ -19,5 +19,6 @@ shared:
   min_conf: 0.1         # lowest score a tracker may use (= detector conf)
   high_thresh: 0.6      # first-association pool: score > high_thresh
   birth_thresh: 0.6     # an unmatched box starts a track only above this
-  max_lost_frames: 30   # frames a lost track waits for a match (1.2 s at 25 fps)
+  max_lost_frames: 30   # lost-track lifetime knob (re-find after <= 31 missed frames in
+                        # ByteTrack/BoT-SORT, <= 30 in OC-SORT; inherited code order, ADR-004)
   min_hits: 3           # confirmation hits; only OC-SORT reads it

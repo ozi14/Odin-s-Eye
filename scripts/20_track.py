@@ -67,8 +67,11 @@ def main(cfg: DictConfig) -> None:
     shared = OmegaConf.to_container(cfg.shared if cfg.profile == "A" else cfg.tracker.published)
     specific = OmegaConf.to_container(cfg.tracker.specific)
     out_dir = PROJECT_ROOT / cfg.out_dir / cfg.detections / name
-    if out_dir.exists() and any(out_dir.glob("*.parquet")) and not cfg.overwrite:
-        raise SystemExit(f"{out_dir.relative_to(PROJECT_ROOT)} exists; set overwrite=true")
+    if out_dir.exists() and any(out_dir.glob("*.parquet")):
+        if not cfg.overwrite:
+            raise SystemExit(f"{out_dir.relative_to(PROJECT_ROOT)} exists; set overwrite=true")
+        for stale in out_dir.glob("*.parquet"):  # no leftovers from sequences not rerun
+            stale.unlink()
 
     _, effective = build_tracker(cfg.tracker.name, shared, specific)  # fails on any ignored knob
     kwargs, attrs = boxmot_kwargs(cfg.tracker.name, shared, specific)
@@ -95,6 +98,8 @@ def main(cfg: DictConfig) -> None:
         t0 = time.perf_counter()
         tracks = track_sequence(dets, tracker, info.seq_length, anchor=cfg.data.anchor)
         seconds = time.perf_counter() - t0
+        if tracker.frame_count != info.seq_length:
+            raise SystemExit(f"{seq}: {tracker.frame_count} updates != {info.seq_length} frames")
         path = write_table(tracks, out_dir / f"{seq}.parquet", TRACKS_SCHEMA)
         outputs[seq] = {"path": str(path.relative_to(PROJECT_ROOT)), "sha256": sha256_file(path)}
         rows.append(
@@ -110,8 +115,6 @@ def main(cfg: DictConfig) -> None:
             }
         )
         print(json.dumps(rows[-1]))
-        if tracker.frame_count != info.seq_length:
-            raise SystemExit(f"{seq}: {tracker.frame_count} updates != {info.seq_length} frames")
 
     _write_json(run / "inputs.json", inputs)
     _write_json(run / "outputs.json", outputs)

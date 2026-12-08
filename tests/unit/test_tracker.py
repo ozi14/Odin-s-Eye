@@ -61,6 +61,36 @@ def test_ocsort_cannot_express_a_separate_birth_threshold():
         boxmot_kwargs("ocsort", SHARED | {"birth_thresh": 0.7}, {})
 
 
+@pytest.mark.parametrize("name", ["bytetrack", "botsort"])
+def test_birth_below_high_is_rejected_because_it_could_never_take_effect(name):
+    with pytest.raises(ValueError, match="birth"):
+        boxmot_kwargs(name, SHARED | {"birth_thresh": 0.5}, SPECIFIC.get(name, {}))
+
+
+@pytest.mark.parametrize("name", ["bytetrack", "botsort"])
+@pytest.mark.parametrize(("score", "born"), [(0.65, False), (0.75, True)])
+def test_birth_threshold_decides_whether_a_box_starts_a_track(name, score, born):
+    dets = walkers(n_frames=10)
+    dets["score"] = np.float32(score)  # above high (0.6): enters the first pass either way
+    tracker, _ = build_tracker(name, SHARED | {"birth_thresh": 0.7}, SPECIFIC.get(name, {}))
+    assert (len(track_sequence(dets, tracker, seq_length=10)) > 0) == born
+
+
+def test_a_runtime_value_that_differs_from_the_request_is_caught(monkeypatch):
+    import boxmot.trackers.common.factory as factory
+
+    real = factory.create_tracker
+
+    def drifting(*args, **kwargs):  # a BoxMOT that stores the config but runs another value
+        tracker = real(*args, **kwargs)
+        tracker.track_thresh = 0.5
+        return tracker
+
+    monkeypatch.setattr(factory, "create_tracker", drifting)
+    with pytest.raises(ValueError, match="track_thresh"):
+        build_tracker("bytetrack", SHARED, {})
+
+
 @pytest.mark.parametrize("name", TRACKERS)
 def test_built_tracker_really_uses_every_requested_setting(name):
     shared = SHARED | ({"birth_thresh": 0.7} if name != "ocsort" else {})
