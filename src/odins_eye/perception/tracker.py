@@ -103,7 +103,12 @@ def build_tracker(name: str, shared: Mapping, specific: Mapping):
 
     config = dataclasses.asdict(tracker.config)
     config.pop("edgetam", None)  # optional segmentation guidance, never used here
-    runtime = {k: getattr(tracker, k) for k in kwargs if hasattr(tracker, k)}
+    scalar = (bool, int, float, str)  # e.g. asso_func "iou" becomes a function at runtime
+    runtime = {
+        k: getattr(tracker, k)
+        for k in kwargs
+        if isinstance(getattr(tracker, k, None), scalar) and isinstance(kwargs[k], scalar)
+    }
     wrong = {k: (v, config.get(k, "<missing>")) for k, v in kwargs.items() if config.get(k) != v}
     wrong |= {f"runtime.{k}": (kwargs[k], v) for k, v in runtime.items() if v != kwargs[k]}
     if wrong:

@@ -105,6 +105,21 @@ def test_built_tracker_really_uses_every_requested_setting(name):
 
 
 @pytest.mark.parametrize("name", TRACKERS)
+@pytest.mark.parametrize("profile", ["A", "B"])
+def test_every_shipped_tracker_config_builds_in_both_profiles(name, profile):
+    from omegaconf import OmegaConf
+
+    from odins_eye.utils.paths import CONFIG_DIR
+
+    cfg = OmegaConf.load(CONFIG_DIR / "tracker" / f"{name}.yaml")
+    shared = OmegaConf.load(CONFIG_DIR / "track.yaml").shared if profile == "A" else cfg.published
+    tracker, effective = build_tracker(
+        name, OmegaConf.to_container(shared), OmegaConf.to_container(cfg.specific)
+    )
+    assert effective["runtime"]  # the runtime check really ran on something
+
+
+@pytest.mark.parametrize("name", TRACKERS)
 def test_two_walkers_keep_one_id_each_on_their_own_frames(name):
     dets = walkers()
     tracker, _ = build_tracker(name, SHARED, SPECIFIC.get(name, {}))
