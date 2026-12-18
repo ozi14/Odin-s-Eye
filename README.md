@@ -94,6 +94,7 @@ MOT20 video ─► M1 Perception ───────────────�
 | 6 | M2 crowd state (ADR-006) | `crowd_state-1.0` from GT + 6 tracker runs, G = 16 and 8 | ✅ |
 | 7 | **E2** crowd-state accuracy + perfect-detector check | error tables by density | ✅ |
 | 8 | Visualization tool | track / density / flow overlay videos | ✅ tool (open items in [Section 13](#13-known-issues-and-special-considerations)) |
+| 9 | **Q3** failure analysis | FN causes, ID-switch types, example frames | ✅ |
 
 ## 4. Setup: environment and dependencies
 
@@ -276,7 +277,13 @@ done
 python scripts/92_e2.py                                  # all E2 tables (runs listed in configs/e2.yaml)
 ```
 
-### 6.5 Visualization (optional)
+### 6.5 Q3 failure analysis (about 1 min)
+
+```bash
+python scripts/tools/q3_failure_analysis.py docs/results/q3   # needs the 6 tracking runs of 6.3
+```
+
+### 6.6 Visualization (optional)
 
 ```bash
 python scripts/30_visualize.py sequence=MOT20-01 mode=combined end=125                 # ground truth
@@ -285,12 +292,12 @@ python scripts/30_visualize.py source=tracks sequence=MOT20-05 mode=combined end
 ```
 More options: [`docs/visualization.md`](docs/visualization.md).
 
-### 6.6 Where the numbers end up
+### 6.7 Where the numbers end up
 
 Each script prints its main table and writes CSVs to its `experiments/` run folder. The official values
 in Section 9 are committed in [`docs/results/step3/`](docs/results/step3/README.md),
-[`docs/results/step4/`](docs/results/step4/README.md) and
-[`docs/results/step6-7/`](docs/results/step6-7/README.md), each with the commit, environment and input
+[`docs/results/step4/`](docs/results/step4/README.md),
+[`docs/results/step6-7/`](docs/results/step6-7/README.md) and [`docs/results/q3/`](docs/results/q3/README.md), each with the commit, environment and input
 hashes it came from. Tracking and crowd state are deterministic for the same detection files, so path A
 reproduces the committed tables.
 
@@ -338,7 +345,7 @@ overridden on the command line as `key=value`):
 | `scripts/90_evaluate.py` | `e1.yaml` | E1: tracking metrics + density tables |
 | `scripts/91_e0_validate_eval.py` | `e0.yaml` | E0: evaluator validation |
 | `scripts/92_e2.py` | `e2.yaml` | E2: crowd-state error tables |
-| `scripts/tools/*.py` | – | checks behind the reported results: `detection_dev_check`, `compare_detections`, `nms_edge_check`, `acceptance_structural_fn`, `e1_compare`, `trackeval_reference`; viz helpers `make_viz_fixture`, `prepare_mot20_preview` |
+| `scripts/tools/*.py` | – | checks behind the reported results: `detection_dev_check`, `compare_detections`, `nms_edge_check`, `acceptance_structural_fn`, `e1_compare`, `trackeval_reference`, `q3_failure_analysis` (Q3); viz helpers `make_viz_fixture`, `prepare_mot20_preview` |
 
 Other folders: `tests/` (unit + integration), `slurm/` (job templates for the Explorer HPC cluster),
 `docs/decisions/` (ADR-001 … ADR-006, each design decision with its reason), `docs/results/` (committed
@@ -355,6 +362,7 @@ result tables), `.github/workflows/ci.yml` (CI). Not in git: `data/`, `experimen
 | Tracker acceptance | GT boxes as detections; pass if HOTA ≥ 98 and the lost boxes are explained | BoT-SORT 99.53, OC-SORT 98.66 pass; ByteTrack 95.31, explained by its published `xyah` Kalman filter (adapter verified) |
 | Different data subsets | 4 sequences (46–195 people/frame), density bins, two grid sizes, three stationary thresholds, two settings profiles, perfect vs real detections | Section 9 |
 | Reproducibility | official detections vs a dev run with another torch version; fresh-clone run from the release assets | identical recall/precision, boxes within 0.66 px; fresh clone gives the committed E1 numbers |
+| Q3 re-matching | FN / FP / IDSW recomputed per frame for the failure analysis | equal to E1 for all 6 runs; detection recall equal to Step 3 |
 | CI | `ruff check`, `ruff format --check`, pytest on every PR | runs before every merge |
 
 ```bash
@@ -423,22 +431,35 @@ and depends on how trackers handle them (tracker choice alone moves count error 
 
 ### Failure analysis (Q3)
 
-Where and why the pipeline fails, from the measurements above:
+Full analysis: [`docs/results/q3/`](docs/results/q3/README.md). Every missed GT box (FN) and every ID switch
+of the six tracking runs is traced to a cause; the totals reproduce the official E1 FN, FP and IDSW exactly.
 
-1. **Occlusion → missed detections** is the main failure: recall is 52–65 % for people less than 25 %
-   visible vs 93–99 % for visible ones. In the densest frame (MOT20-05 #1819) the detector misses 51 of
-   220 people ([figure](docs/results/step3/frame_MOT20-05_1819.jpg)).
-2. **Local density → more misses and weaker association** (E1 grid table).
-3. **Misses → track fragmentation:** tracks break inside the crowd and restart (interior births 5.3× GT),
-   which also biases crowd counts low.
-4. **Tracker-specific:** ByteTrack's published `xyah` Kalman filter lags box shape changes (3,906 output
-   boxes with IoU < 0.5 to their own detection on GT input); OC-SORT without its BYTE pass drops every box
-   ≤ 0.6 under the shared threshold.
-5. **Measurement-specific:** 16×16 cells are too small for derivatives such as divergence; the τ = 0.1
-   stationary threshold separates standing from walking people only partly; bottom-row flow is biased
-   because MOT20 boxes are cut at the image edge.
+Why BoT-SORT A misses people (share of all FN; COMBINED):
 
-A gallery of qualitative examples (annotated frames for each failure type) was not produced; see Section 13.
+| Cause | Share of FN | Share of GT boxes | Trend |
+|---|---|---|---|
+| Detector miss (no detection at IoU ≥ 0.5) | 66.6 % | 16.1 % | 5.7 % of fully visible → 42.5 % of < 25 %-visible people; 10.8 % → 31.5 % from 1 to 4–7 people per cell |
+| Detected with score 0.1–0.6 (below the track-start / first-pass threshold) | 29.5 % | 7.1 % | OC-SORT A, which ignores these boxes: 14.7 % of GT boxes |
+| Detected with score ≥ 0.6, still no track box | 3.9 % | 0.9 % | the tracker's own loss |
+
+Why identities break (BoT-SORT A, 2,295 ID switches): 53.6 % are **fragmentation** (the track is lost, median
+44 frames ≈ 1.8 s, longer than the 30-frame lost-track lifetime, and a new track starts on the same person);
+46.4 % are an **existing track** taking the person over, and 20.4 % of all switches are a direct transfer from
+another person in the previous frame. Switches per 1,000 GT boxes rise from 0.67 (fully visible) to 3.76
+(< 25 % visible) and from 1.35 (1 person per cell) to 3.19 (4–7).
+
+| Identity swap (two people overlap) | Fragmentation (track lost for 22 frames, new track) |
+|---|---|
+| ![idswap](docs/results/q3/q3_example_idswap.jpg) | ![fragmentation](docs/results/q3/q3_example_fragmentation.jpg) |
+
+**Answer to Q3:** tracking fails mainly where people are occluded in dense cells. Two thirds of the misses are
+detector misses that no tracker can recover, about a third are low-confidence detections that the trackers'
+thresholds discard, and only a few percent are lost by the tracker itself. About half of the identity breaks
+are fragmentation (a track lost for ~2 s and restarted), the rest are swaps, a fifth of all switches being
+direct transfers between overlapping people. The crowd-state errors follow from these: undercounting from the
+misses, and false interior births/deaths from the fragmentation. On the measurement side, 16×16 cells are
+too small for derivatives such as divergence, the τ = 0.1 stationary threshold separates standing from walking
+people only partly, and bottom-row flow is biased because MOT20 boxes are cut at the image edge.
 
 ## 10. Discussion: strengths, limitations, improvements
 
@@ -475,7 +496,7 @@ A gallery of qualitative examples (annotated frames for each failure type) was n
 | Detect once, compare several trackers | ✅ one detection run; 3 trackers × 2 profiles, plus GT-input runs |
 | Q1: tracker accuracy vs density | ✅ answered (E1) |
 | Q2: crowd state from predicted vs GT tracks | ✅ answered (E2 + perfect-detector check) |
-| Q3: where and why it fails | 🟡 answered quantitatively; no qualitative example gallery |
+| Q3: where and why it fails | ✅ answered: FN causes and ID-switch types for all runs, with example frames |
 | Crowd-state encoder (16×16 grid, 12 features, 1-s windows) | ✅ implemented, tested, ADR-006 |
 | Visualization / demo video | 🟡 tool implemented and tested; no final demo video |
 | Reproducibility | ✅ locked environment, run records, released weights and detections, fresh-clone check |
@@ -489,12 +510,13 @@ just been merged (PR #2). Since then:
 - ADR-005: one position rule (box bottom-center) for E1, crowd state and visualization, and one GT
   population rule per stage (E1 = MOTChallenge standard, crowd state = all people).
 - Steps 6–7: the crowd-state encoder, E2 and the perfect-detector check (PR #7).
+- Q3: failure analysis with FN causes, ID-switch types and example frames (`docs/results/q3/`).
 - Infrastructure: CI on every PR, Slurm templates for the Explorer cluster, and the visualization tool (PR #4).
 - Tests grew to 129; detector weights and official detections were published as a release.
 
 ## 13. Known issues and special considerations
 
-- **Not done:** the qualitative Q3 example gallery and a final demo video.
+- **Not done:** a final narrated demo video (the visualization tool can render one, Section 6.6).
 - **Visualization GT mode draws class 1 only.** ADR-005 defines the crowd-state population as class 1 + 7,
   so GT density overlays leave out static persons.
 - **Clean tree required:** scripts stop with "Uncommitted changes" if the working tree has any change or
@@ -532,13 +554,14 @@ Merged PRs: [#1](https://github.com/ozi14/Odin-s-Eye/pull/1) workflow ·
 [#4](https://github.com/ozi14/Odin-s-Eye/pull/4) CI, Slurm, visualization ·
 [#5](https://github.com/ozi14/Odin-s-Eye/pull/5) Step 4 tracking + E1 ·
 [#6](https://github.com/ozi14/Odin-s-Eye/pull/6) E1 bottom-center anchor ·
-[#7](https://github.com/ozi14/Odin-s-Eye/pull/7) Steps 6–7 crowd state + E2.
+[#7](https://github.com/ozi14/Odin-s-Eye/pull/7) Steps 6–7 crowd state + E2 ·
+[#9](https://github.com/ozi14/Odin-s-Eye/pull/9) Q3 failure analysis + final README.
 
 ### Contributions
 
 | Member (GitHub) | Role | Contributions (traceable in commits and PRs) |
 |---|---|---|
-| **Taha Oğuzhan Uçar** (`ozi14`) | Lead: perception, crowd state, integration | Repo design, environment and frozen formats (Steps 0–1); E0 evaluator validation (Step 2); detector choice and official detection run (Step 3); tracker adapter, acceptance test and all tracking/E1 runs (Steps 4–5); crowd-state encoder, E2 and the perfect-detector check (Steps 6–7); ADR-001 … ADR-006; result write-ups; code review and merges. PRs #1, #3, #5, #6, #7. |
+| **Taha Oğuzhan Uçar** (`ozi14`) | Lead: perception, crowd state, integration | Repo design, environment and frozen formats (Steps 0–1); E0 evaluator validation (Step 2); detector choice and official detection run (Step 3); tracker adapter, acceptance test and all tracking/E1 runs (Steps 4–5); crowd-state encoder, E2 and the perfect-detector check (Steps 6–7); Q3 failure analysis; ADR-001 … ADR-006; result write-ups; code review and merges. PRs #1, #3, #5, #6, #7, #9. |
 | **Jinsha Lu** (`Ginsalulu-Jinsha`) | Evaluation | E1 scorer: density-binned tracking evaluation by frame and by grid cell (`src/odins_eye/eval/density.py`, `scripts/90_evaluate.py`, `configs/e1.yaml`, `tests/unit/test_density.py`). PR #2. |
 | **Shourya Kumar Srivastava** (`shouryasrivastava`) | Infrastructure + visuals | GitHub Actions CI; Slurm job templates and GPU-race submission for Explorer (`slurm/`); visualization module and CLI: track overlays, density heatmaps, flow arrows, demo-video writer (`src/odins_eye/viz/`, `scripts/30_visualize.py`, `docs/visualization.md`, tests). PR #4. |
 
